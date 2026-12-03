@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>V-Flow กิจกรรมพิเศษ ธยต.</title>
+  <meta name="description" content="ระบบบริหารจัดการทีมงานเดินธรรมยาตรา V-Flow กิจกรรมพิเศษ ธยต." />
+  <meta name="theme-color" content="#FFEDD5" />
+
+  <!-- Favicon 'VF' สีส้มพาสเทลสไตล์ Gen Z -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FDBA74'/%3E%3Cstop offset='100%25' stop-color='%23EA580C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Crect x='3' y='3' width='58' height='58' rx='15' fill='none' stroke='%23FFF7ED' stroke-width='2' stroke-opacity='0.65'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23FFF7ED' letter-spacing='0.5'%3EVF%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Taviraj & Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Taviraj:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Taviraj', 'serif'],
+            body: ['Sarabun', 'sans-serif']
+          },
+          colors: {
+            pastel: {
+              50: '#FFF9F4',
+              100: '#FFEDD5',
+              200: '#FED7AA',
+              300: '#FDBA74',
+              400: '#FB923C',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C',
+              800: '#9A3412',
+              900: '#431407'
+            }
+          },
+          boxShadow: {
+            bento: '0 10px 30px -10px rgba(234, 88, 12, 0.12), 0 4px 12px -4px rgba(251, 146, 60, 0.08)',
+            pop: '0 14px 28px -8px rgba(249, 115, 22, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. ซ่อนป้าย Netlify แบบเจาะจงและย่อขนาดเป็นศูนย์ (CSS Rule ตามข้อกำหนด)
+       ========================================================================== */
+    #nl-badge-frame,
+    iframe[id*="nl-badge"],
+    iframe[title*="Netlify" i],
+    [data-netlify-badge] {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      max-width: 0 !important;
+      max-height: 0 !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      border: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      position: fixed !important;
+      left: -9999px !important;
+      top: -9999px !important;
+      transform: scale(0) !important;
+      z-index: -9999 !important;
+    }
+
+    /* ==========================================================================
+       2. Global Typography & Pastel Orange Gen Z Aesthetics
+       ========================================================================== */
+    :root {
+      --bg-cream: #FFF9F4;
+      --surface-card: rgba(255, 255, 255, 0.9);
+      --border-peach: #FED7AA;
+      --accent-pastel: #FDBA74;
+      --accent-main: #F97316;
+      --accent-deep: #EA580C;
+      --text-ink: #3B1D0E;
+      --text-muted: #7C533E;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-ink);
+      background-image:
+        radial-gradient(at 12% 8%, rgba(253, 186, 116, 0.30) 0px, transparent 48%),
+        radial-gradient(at 88% 12%, rgba(254, 215, 170, 0.45) 0px, transparent 50%),
+        radial-gradient(at 50% 92%, rgba(255, 237, 213, 0.55) 0px, transparent 55%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Taviraj', serif;
+    }
+
+    .bento-card {
+      background: var(--surface-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border-peach);
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 30px -10px rgba(234, 88, 12, 0.10);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .bento-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: #FDBA74;
+      box-shadow: 0 16px 34px -10px rgba(234, 88, 12, 0.18);
+    }
+
+    .btn-pastel-primary {
+      background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+      color: #FFFFFF;
+      border-radius: 9999px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px -6px rgba(234, 88, 12, 0.40);
+      transition: all 0.2s ease;
+    }
+
+    .btn-pastel-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -6px rgba(234, 88, 12, 0.52);
+      filter: brightness(1.03);
+    }
+
+    .btn-pastel-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-pastel-soft {
+      background: #FFEDD5;
+      color: #9A3412;
+      border: 1px solid #FED7AA;
+      border-radius: 9999px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .btn-pastel-soft:hover {
+      background: #FED7AA;
+      color: #7C2D12;
+    }
+
+    .input-pastel {
+      width: 100%;
+      background: #FFFDFB;
+      border: 1.5px solid #FED7AA;
+      border-radius: 1rem;
+      padding: 0.65rem 0.95rem;
+      color: #3B1D0E;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      outline: none;
+    }
+
+    .input-pastel:focus {
+      border-color: #FB923C;
+      box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.2);
+      background: #FFFFFF;
+    }
+
+    /* Custom Table Styling */
+    .vflow-table th {
+      font-family: 'Taviraj', serif;
+      font-weight: 600;
+      background: #FFF3E4;
+      color: #7C2D12;
+      white-space: nowrap;
+    }
+
+    .vflow-table tr {
+      transition: background-color 0.15s ease;
+    }
+
+    .vflow-table tbody tr:hover {
+      background-color: #FFF7ED;
+    }
+
+    /* Loading Ring Animation */
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .loader-ring {
+      animation: spinSlow 1.15s linear infinite;
+    }
+    .pulse-vf {
+      animation: bounceSoft 1.8s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF7ED;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FDBA74;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FB923C;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loader-ring, .pulse-vf, .bento-card, .btn-pastel-primary {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <!-- MutationObserver ตรวจจับและลบป้าย Netlify ทันทีที่มีการแทรกเข้ามา -->
+  <script>
+    (function setupNetlifyBadgeRemover() {
+      const NETLIFY_SELECTORS = [
+        '#nl-badge-frame',
+        'iframe[id*="nl-badge"]',
+        'iframe[title*="Netlify" i]',
+        '[data-netlify-badge]'
+      ].join(', ');
+
+      function purgeNetlifyNodes(root) {
+        try {
+          const scope = root && root.querySelectorAll ? root : document;
+          const matches = scope.querySelectorAll(NETLIFY_SELECTORS);
+          matches.forEach(function(el) {
+            if (el && el.parentNode) {
+              el.parentNode.removeChild(el);
+            } else if (el && el.remove) {
+              el.remove();
+            }
+          });
+        } catch (err) {
+          // ignore selector errors on non-element nodes
+        }
+      }
+
+      purgeNetlifyNodes(document);
+
+      const observer = new MutationObserver(function(mutations) {
+        for (let i = 0; i < mutations.length; i++) {
+          const m = mutations[i];
+          if (m.type === 'childList' && m.addedNodes && m.addedNodes.length > 0) {
+            for (let j = 0; j < m.addedNodes.length; j++) {
+              const node = m.addedNodes[j];
+              if (node && node.nodeType === 1) {
+                if (node.matches && node.matches(NETLIFY_SELECTORS)) {
+                  node.remove();
+                  continue;
+                }
+                purgeNetlifyNodes(node);
+              }
+            }
+          } else if (m.type === 'attributes' && m.target && m.target.nodeType === 1) {
+            if (m.target.matches && m.target.matches(NETLIFY_SELECTORS)) {
+              m.target.remove();
+            }
+          }
+        }
+      });
+
+      observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['id', 'title', 'data-netlify-badge']
+      });
+
+      window.addEventListener('DOMContentLoaded', function() {
+        purgeNetlifyNodes(document);
+      });
+    })();
+  </script>
+</head>
+
+<body class="antialiased selection:bg-pastel-200 selection:text-pastel-900 pb-24 md:pb-12">
+
+  <!-- ========================================================================
+       HEADER & TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="sticky top-0 z-30 bg-[#FFF9F4]/85 backdrop-blur-md border-b border-pastel-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pastel-300 via-pastel-400 to-pastel-600 flex items-center justify-center shadow-md border border-white/60 shrink-0">
+          <span class="font-display font-bold text-white text-lg tracking-wide">VF</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-bold text-pastel-900 leading-tight" id="appBrandTitle">V-Flow กิจกรรมพิเศษ ธยต.</h1>
+            <span id="connectionBadge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-pastel-100 text-pastel-800 border border-pastel-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-pastel-500"></span>
+              <span>พร้อมใช้งาน</span>
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#7C533E]">ระบบจัดทีมงานเดินธรรมยาตรา • Smart Youth Teamwork</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Pills + Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav class="hidden md:flex items-center bg-pastel-100/90 p-1 rounded-full border border-pastel-200" aria-label="เมนูหลัก">
+          <button type="button" onclick="switchMainTab('home')" data-tab-btn="home" class="tab-nav-btn cursor-pointer px-4 py-1.5 rounded-full text-sm font-semibold transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span>หน้าแรก (จัดทีม)</span>
+          </button>
+          <button type="button" onclick="switchMainTab('manage')" data-tab-btn="manage" class="tab-nav-btn cursor-pointer px-4 py-1.5 rounded-full text-sm font-semibold transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            <span>จัดการข้อมูล</span>
+          </button>
+          <button type="button" onclick="switchMainTab('summary')" data-tab-btn="summary" class="tab-nav-btn cursor-pointer px-4 py-1.5 rounded-full text-sm font-semibold transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <span>สรุปข้อมูล</span>
+          </button>
+        </nav>
+
+        <button type="button" onclick="refreshAllData()" title="รีเฟรชข้อมูลล่าสุด" class="cursor-pointer p-2.5 rounded-full bg-white border border-pastel-200 text-pastel-700 hover:bg-pastel-100 transition-colors shadow-sm">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+
+        <button type="button" onclick="openApiSetupModal()" title="ตั้งค่า/เตรียม Sheet ระบบ" class="cursor-pointer p-2.5 rounded-full bg-pastel-100 border border-pastel-200 text-pastel-800 hover:bg-pastel-200 transition-colors shadow-sm">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-3 inset-x-4 z-30 bg-white/95 backdrop-blur-md border border-pastel-200 rounded-full shadow-pop px-2 py-1.5 flex items-center justify-around" aria-label="เมนูมือถือ">
+    <button type="button" onclick="switchMainTab('home')" data-tab-btn="home" class="tab-nav-btn cursor-pointer flex-1 py-2 rounded-full text-xs font-semibold flex flex-col items-center gap-0.5 transition-all">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span>หน้าแรก</span>
+    </button>
+    <button type="button" onclick="switchMainTab('manage')" data-tab-btn="manage" class="tab-nav-btn cursor-pointer flex-1 py-2 rounded-full text-xs font-semibold flex flex-col items-center gap-0.5 transition-all">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+      <span>จัดการข้อมูล</span>
+    </button>
+    <button type="button" onclick="switchMainTab('summary')" data-tab-btn="summary" class="tab-nav-btn cursor-pointer flex-1 py-2 rounded-full text-xs font-semibold flex flex-col items-center gap-0.5 transition-all">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      <span>สรุปข้อมูล</span>
+    </button>
+  </nav>
+
+  <!-- API Warning Banner (จะปรากฏเฉพาะกรณี APP_CONFIG_API_URL ยังเป็น 'XXXX' และยังไม่ได้ผูก URL) -->
+  <div id="unconfiguredBanner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 mt-4">
+    <div class="rounded-2xl bg-gradient-to-r from-pastel-100 via-amber-50 to-pastel-100 border border-pastel-300 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-pastel-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <p class="font-semibold text-pastel-900 text-sm sm:text-base">ขณะนี้กำลังแสดงผลโหมดตัวอย่าง (ยังไม่ได้ตั้งค่า <code class="px-1.5 py-0.5 rounded bg-white border border-pastel-200 text-pastel-700">APP_CONFIG_API_URL</code>)</p>
+          <p class="text-xs sm:text-sm text-[#7C533E]">แก้ไขค่า <code class="font-mono">APP_CONFIG_API_URL = 'https://script.google.com/macros/s/AKfycbytu-QDJ0ilzpgdraUrRWED60Xokh_IWAxYOWJtsyfVB4a8vTLrjqnlfT1vCmywDAGbVg/exec'</code> ในไฟล์ <code class="font-mono">index.html</code> ก่อนอัปโหลดขึ้น Netlify หรือกดปุ่มด้านขวาเพื่อวาง Web App URL ทดสอบได้ทันที</p>
+        </div>
+      </div>
+      <button type="button" onclick="openApiSetupModal()" class="btn-pastel-primary cursor-pointer px-4 py-2 text-xs sm:text-sm whitespace-nowrap">
+        เชื่อมต่อ API URL
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN CONTENT CONTAINER
+       ======================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-8">
+
+    <!-- ======================================================================
+         TAB 1: HOME (การจัดธรรมยาตราปี + ยอดแต่ละฝ่าย + ตาราง Teamwork)
+         ====================================================================== -->
+    <section id="tab-home" class="space-y-6">
+      <!-- Hero & Year Selector Bar -->
+      <div class="bento-card p-5 sm:p-6 bg-gradient-to-br from-white via-[#FFFBF7] to-pastel-100/70">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pastel-100 text-pastel-800 text-xs font-semibold border border-pastel-200">
+              <span>V-Flow Dhammayatra Roster</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-pastel-900">ทำเนียบทีมงานเดินธรรมยาตรา</h2>
+            <p class="text-sm text-[#7C533E]">เรียงตามโครงสร้างตำแหน่ง (แสดงเฉพาะตำแหน่งที่มีผู้บรรจุแล้วในปีที่เลือก)</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="min-w-[220px] flex-1 sm:flex-initial">
+              <label for="homeYearSelect" class="block text-xs font-semibold text-[#7C533E] mb-1">การจัดธรรมยาตราปี (Default ปีล่าสุด)</label>
+              <select id="homeYearSelect" onchange="onChangeHomeYear(this.value)" class="input-pastel font-semibold text-pastel-900 cursor-pointer py-2.5">
+              </select>
+            </div>
+            <div class="pt-0 sm:pt-5">
+              <button type="button" onclick="openAssignModal()" class="btn-pastel-primary cursor-pointer px-5 py-2.5 text-sm flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                <span>เพิ่มการจัดทีมงาน</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- นับยอดรวมและยอดแต่ละฝ่าย -->
+        <div id="homeDeptCounters" class="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+          <!-- สร้างอัตโนมัติด้วย JS -->
+        </div>
+      </div>
+
+      <!-- ตารางแสดง Teamwork -->
+      <div class="bento-card overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-pastel-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/70">
+          <div class="flex items-center gap-2.5">
+            <h3 class="text-lg sm:text-xl font-bold text-pastel-900">รายชื่อ TeamWork</h3>
+            <span id="homeActiveDeptBadge" class="px-3 py-0.5 rounded-full text-xs font-semibold bg-pastel-100 text-pastel-800 border border-pastel-200">ทุกฝ่าย</span>
+          </div>
+          <div class="relative w-full sm:w-64">
+            <input type="text" id="homeSearchInput" oninput="renderHomeTab()" placeholder="ค้นหาชื่อ, ฉายา, ชื่อเล่น, ตำแหน่ง..." class="input-pastel pl-9 py-2 text-sm" />
+            <svg class="w-4 h-4 text-pastel-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse vflow-table">
+            <thead>
+              <tr class="border-b border-pastel-200 text-sm">
+                <th class="py-3.5 px-4">ฝ่าย</th>
+                <th class="py-3.5 px-4">ตำแหน่ง</th>
+                <th class="py-3.5 px-4">พระ</th>
+                <th class="py-3.5 px-4">ชื่อ</th>
+                <th class="py-3.5 px-4">ฉายา</th>
+                <th class="py-3.5 px-4">ชื่อเล่น</th>
+                <th class="py-3.5 px-4 text-center">รายละเอียด</th>
+              </tr>
+            </thead>
+            <tbody id="homeTeamworkTbody" class="divide-y divide-pastel-100 text-sm sm:text-base">
+              <!-- สร้างอัตโนมัติด้วย JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ท้ายตาราง: ปุ่มเพิ่มการจัดทีมงาน -->
+        <div class="px-5 sm:px-6 py-4 bg-[#FFF9F4] border-t border-pastel-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p id="homeFooterSummary" class="text-xs sm:text-sm text-[#7C533E]">แสดงเฉพาะตำแหน่งที่มีผู้บรรจุแล้ว เรียงตามรหัสโครงสร้าง (Structor ID)</p>
+          <button type="button" onclick="openAssignModal()" class="btn-pastel-primary cursor-pointer w-full sm:w-auto px-5 py-2.5 text-sm flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>เพิ่มการจัดทีมงาน (เลือกจาก Person / เพิ่มใหม่)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: จัดการข้อมูล (ปีที่เดิน, โครงสร้างทีมงาน Structor, บุคคล Person)
+         ====================================================================== -->
+    <section id="tab-manage" class="hidden space-y-6">
+      <!-- Sub-section Filter Pills -->
+      <div class="bento-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-pastel-900">จัดการฐานข้อมูลหลัก</h2>
+          <p class="text-sm text-[#7C533E]">บริหารข้อมูลปีที่เดินธรรมยาตรา โครงสร้างตำแหน่ง (Structor) และทะเบียนประวัติบุคคล (Person)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="setManageSubView('all')" data-manage-pill="all" class="manage-pill cursor-pointer px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all">แสดงทั้งหมด</button>
+          <button type="button" onclick="setManageSubView('years')" data-manage-pill="years" class="manage-pill cursor-pointer px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all">1. ปีที่เดิน</button>
+          <button type="button" onclick="setManageSubView('structor')" data-manage-pill="structor" class="manage-pill cursor-pointer px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all">2. โครงสร้างทีมงาน</button>
+          <button type="button" onclick="setManageSubView('person')" data-manage-pill="person" class="manage-pill cursor-pointer px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all">3. ข้อมูลบุคคล (Person)</button>
+        </div>
+      </div>
+
+      <!-- 2.1 จัดการ ธรรมยาตราปีที่ -->
+      <div id="manageSectionYears" class="bento-card overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-pastel-200 flex items-center justify-between gap-3 bg-white/70">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-pastel-900">จัดการ ธรรมยาตราปีที่</h3>
+            <p class="text-xs sm:text-sm text-[#7C533E]">ตารางแสดงปีที่เดิน จำนวนทีมงานที่บรรจุ และจัดการแก้ไขรายการ</p>
+          </div>
+          <span id="yearsTotalBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-pastel-100 text-pastel-800 border border-pastel-200">0 ปี</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse vflow-table">
+            <thead>
+              <tr class="border-b border-pastel-200 text-sm">
+                <th class="py-3.5 px-5">ปีที่</th>
+                <th class="py-3.5 px-5 text-center">จำนวนทีมงาน</th>
+                <th class="py-3.5 px-5 hidden sm:table-cell">หมายเหตุ</th>
+                <th class="py-3.5 px-5 text-center">แก้ไข</th>
+              </tr>
+            </thead>
+            <tbody id="manageYearsTbody" class="divide-y divide-pastel-100 text-sm sm:text-base">
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-5 sm:px-6 py-4 bg-[#FFF9F4] border-t border-pastel-200 flex items-center justify-between">
+          <span class="text-xs sm:text-sm text-[#7C533E]">เมื่อแก้ไขชื่อปี ระบบจะซิงค์ชื่อปีในตารางจัดทีมงานให้อัตโนมัติ</span>
+          <button type="button" onclick="openYearModal()" class="btn-pastel-primary cursor-pointer px-5 py-2 text-sm flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>เพิ่มปีที่เดิน</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2.2 โครงสร้างทีมงาน Structor -->
+      <div id="manageSectionStructor" class="bento-card overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-pastel-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/70">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-pastel-900">โครงสร้างทีมงาน (Structor)</h3>
+            <p class="text-xs sm:text-sm text-[#7C533E]">รหัสตำแหน่ง ฝ่าย และชื่อตำแหน่งมาตรฐานสำหรับจัดทีมแต่ละปี</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="structorDeptFilter" onchange="renderManageStructor()" class="input-pastel py-1.5 text-sm w-44 cursor-pointer">
+              <option value="ALL">ทุกฝ่ายทั้งหมด</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto max-h-[540px]">
+          <table class="w-full text-left border-collapse vflow-table">
+            <thead class="sticky top-0 z-10 shadow-sm">
+              <tr class="border-b border-pastel-200 text-sm">
+                <th class="py-3.5 px-5">ID</th>
+                <th class="py-3.5 px-5">ฝ่าย</th>
+                <th class="py-3.5 px-5">ตำแหน่ง</th>
+                <th class="py-3.5 px-5 text-center">แก้ไข</th>
+              </tr>
+            </thead>
+            <tbody id="manageStructorTbody" class="divide-y divide-pastel-100 text-sm sm:text-base">
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-5 sm:px-6 py-4 bg-[#FFF9F4] border-t border-pastel-200 flex items-center justify-between">
+          <span id="structorCountLabel" class="text-xs sm:text-sm text-[#7C533E]">ทั้งหมด 0 ตำแหน่ง</span>
+          <button type="button" onclick="openStructorModal()" class="btn-pastel-primary cursor-pointer px-5 py-2 text-sm flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>เพิ่มตำแหน่ง</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2.3 ตารางบุคคลจาก Person (ค้นหาได้) -->
+      <div id="manageSectionPerson" class="bento-card overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-pastel-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/70">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-pastel-900">ทะเบียนข้อมูลบุคคล (Person)</h3>
+            <p class="text-xs sm:text-sm text-[#7C533E]">ข้อมูลพระและทีมงานพร้อมภาพถ่าย เชื่อมต่อโฟลเดอร์ Google Drive</p>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <input type="text" id="personSearchInput" oninput="renderManagePersons()" placeholder="ค้นหา ชื่อ, ฉายา, ชื่อเล่น, พรรษา, สังกัด..." class="input-pastel pl-9 py-2 text-sm" />
+            <svg class="w-4 h-4 text-pastel-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse vflow-table">
+            <thead>
+              <tr class="border-b border-pastel-200 text-sm">
+                <th class="py-3.5 px-4">พระ</th>
+                <th class="py-3.5 px-4">ชื่อ</th>
+                <th class="py-3.5 px-4">ฉายา</th>
+                <th class="py-3.5 px-4 text-center">พรรษา</th>
+                <th class="py-3.5 px-4">ชื่อเล่น</th>
+                <th class="py-3.5 px-4 text-center">แก้ไข</th>
+              </tr>
+            </thead>
+            <tbody id="managePersonsTbody" class="divide-y divide-pastel-100 text-sm sm:text-base">
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-5 sm:px-6 py-4 bg-[#FFF9F4] border-t border-pastel-200 flex items-center justify-between">
+          <span id="personCountLabel" class="text-xs sm:text-sm text-[#7C533E]">ทั้งหมด 0 รูป/ท่าน</span>
+          <button type="button" onclick="openPersonModal()" class="btn-pastel-primary cursor-pointer px-5 py-2 text-sm flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>เพิ่มบุคคล</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: สรุปข้อมูล (ยอดรวม + ยอดแต่ละฝ่ายคลิกดูได้ + ความถี่การร่วมกิจกรรม)
+         ====================================================================== -->
+    <section id="tab-summary" class="hidden space-y-6">
+      <!-- Summary Header + Year Drop List -->
+      <div class="bento-card p-5 sm:p-6 bg-gradient-to-br from-white via-[#FFFBF7] to-pastel-100/70">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pastel-100 text-pastel-800 text-xs font-semibold border border-pastel-200 mb-1">
+              <span>Analytics & Participation Insights</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-pastel-900">สรุปข้อมูลการจัดธรรมยาตรา</h2>
+            <p class="text-sm text-[#7C533E]">คลิกที่การ์ดยอดรวมหรือแต่ละฝ่ายเพื่อเปิดดูรายชื่อและรายละเอียดเชิงลึกได้ทันที</p>
+          </div>
+          <div class="min-w-[230px]">
+            <label for="summaryYearSelect" class="block text-xs font-semibold text-[#7C533E] mb-1">สรุป การจัดธรรมยาตราปี (Default ปีล่าสุด)</label>
+            <select id="summaryYearSelect" onchange="onChangeSummaryYear(this.value)" class="input-pastel font-semibold text-pastel-900 cursor-pointer py-2.5">
+            </select>
+          </div>
+        </div>
+
+        <!-- ยอดรวม + การ์ดแต่ละฝ่าย (คลิกดูรายละเอียดได้) -->
+        <div id="summaryCardsGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- สร้างด้วย JS -->
+        </div>
+      </div>
+
+      <!-- ตารางสรุปความถี่ของ Person ว่าร่วมกิจกรรมกี่ครั้งแล้ว -->
+      <div class="bento-card overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-pastel-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/70">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-pastel-900">สถิติความถี่การร่วมกิจกรรมของบุคลากร (Person)</h3>
+            <p class="text-xs sm:text-sm text-[#7C533E]">นับจำนวนครั้งที่เข้าร่วมเดินธรรมยาตราสะสมทุกปี คลิกที่รายชื่อเพื่อดูประวัติตำแหน่งย้อนหลัง</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="freqFilterMode" onchange="renderFrequencyTable()" class="input-pastel py-2 text-sm w-44 cursor-pointer">
+              <option value="JOINED">เฉพาะผู้เคยร่วมกิจกรรม</option>
+              <option value="ALL">แสดงทุกคนใน Person</option>
+            </select>
+            <div class="relative w-full sm:w-60">
+              <input type="text" id="freqSearchInput" oninput="renderFrequencyTable()" placeholder="ค้นหาชื่อ, ฉายา, ชื่อเล่น..." class="input-pastel pl-9 py-2 text-sm" />
+              <svg class="w-4 h-4 text-pastel-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse vflow-table">
+            <thead>
+              <tr class="border-b border-pastel-200 text-sm">
+                <th class="py-3.5 px-4 w-16 text-center">ลำดับ</th>
+                <th class="py-3.5 px-4">พระ</th>
+                <th class="py-3.5 px-4">ชื่อ - ฉายา</th>
+                <th class="py-3.5 px-4">ชื่อเล่น</th>
+                <th class="py-3.5 px-4 text-center">พรรษา</th>
+                <th class="py-3.5 px-4 text-center">ความถี่ที่ร่วม</th>
+                <th class="py-3.5 px-4">ปีที่เข้าร่วม</th>
+              </tr>
+            </thead>
+            <tbody id="frequencyTbody" class="divide-y divide-pastel-100 text-sm sm:text-base">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL 1: หน้าต่าง Pop-up กำลังประมวลผล (LOADING MODAL)
+       ======================================================================== -->
+  <div id="loadingModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#3B1D0E]/35 backdrop-blur-sm px-4" role="dialog" aria-modal="true" aria-labelledby="loadingModalTitle">
+    <div class="bg-white border-2 border-pastel-200 rounded-3xl p-7 max-w-sm w-full shadow-2xl text-center space-y-4">
+      <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border-4 border-pastel-100"></div>
+        <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-pastel-500 border-r-pastel-300 loader-ring"></div>
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pastel-300 to-pastel-500 text-white font-display font-bold text-lg flex items-center justify-center shadow-md pulse-vf">
+          VF
+        </div>
+      </div>
+      <div class="space-y-1">
+        <h3 id="loadingModalTitle" class="text-lg font-bold text-pastel-900">กำลังประมวลผล...</h3>
+        <p id="loadingModalSub" class="text-sm text-[#7C533E]">กรุณารอสักครู่ ระบบกำลังเชื่อมต่อฐานข้อมูล</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: เพิ่ม/แก้ไข การจัดทีมงาน (ASSIGN TEAMWORK MODAL)
+       ======================================================================== -->
+  <div id="assignModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3B1D0E]/40 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-[#FFFDFB] border-2 border-pastel-200 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-gradient-to-r from-pastel-100 to-amber-50 border-b border-pastel-200 flex items-center justify-between">
+        <div>
+          <h3 id="assignModalTitle" class="text-xl font-bold text-pastel-900">เพิ่มการจัดทีมงาน</h3>
+          <p class="text-xs text-[#7C533E]">เลือกปี ตำแหน่ง และเลือกบุคลากรจาก Person หรือเพิ่มประวัติใหม่ได้ทันที</p>
+        </div>
+        <button type="button" onclick="closeModal('assignModal')" class="cursor-pointer w-9 h-9 rounded-full bg-white/80 hover:bg-white text-pastel-800 flex items-center justify-center border border-pastel-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="assignForm" onsubmit="submitAssignForm(event)" class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="assignIdInput" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-[#7C533E] mb-1">ปีที่เดินธรรมยาตรา *</label>
+            <select id="assignYearSelect" onchange="populateAssignStructorOptions()" required class="input-pastel font-semibold cursor-pointer"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#7C533E] mb-1">กรองเฉพาะฝ่าย</label>
+            <select id="assignDeptFilter" onchange="populateAssignStructorOptions()" class="input-pastel cursor-pointer">
+              <option value="ALL">ทุกฝ่าย</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#7C533E] mb-1">รหัสตำแหน่ง (จาก Structor) *</label>
+          <select id="assignStructorSelect" required class="input-pastel font-medium cursor-pointer"></select>
+        </div>
+
+        <!-- สลับโหมด: เลือกจาก Person เดิม หรือ เพิ่มบุคคลใหม่ -->
+        <div class="p-1.5 bg-pastel-100/80 rounded-2xl border border-pastel-200 flex items-center gap-1.5">
+          <button type="button" id="modePickExistingBtn" onclick="setAssignPersonMode('existing')" class="cursor-pointer flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+            เลือกจากรายชื่อ Person
+          </button>
+          <button type="button" id="modeCreateNewBtn" onclick="setAssignPersonMode('new')" class="cursor-pointer flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+            + เพิ่มบุคคลใหม่เข้า Person
+          </button>
+        </div>
+
+        <!-- โหมด 1: เลือกจาก Person ที่มีอยู่ -->
+        <div id="assignExistingPersonBox" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#7C533E] mb-1">ค้นหาชื่อ / ฉายา / ชื่อเล่น จาก Sheet Person</label>
+            <input type="text" id="assignPersonSearch" oninput="populateAssignPersonOptions()" placeholder="พิมพ์ชื่อ, ฉายา หรือชื่อเล่นเพื่อกรองรายชื่อ..." class="input-pastel text-sm mb-2" />
+            <select id="assignPersonSelect" onchange="renderSelectedPersonPreview()" class="input-pastel font-medium cursor-pointer"></select>
+          </div>
+
+          <!-- แสดงภาพถ่ายและข้อมูลประกอบเมื่อเลือกรายชื่อ -->
+          <div id="assignPersonPreviewCard" class="rounded-2xl bg-pastel-50 border border-pastel-200 p-4 flex items-center gap-4">
+            <!-- JS Preview -->
+          </div>
+        </div>
+
+        <!-- โหมด 2: เพิ่มข้อมูลบุคคลใหม่พร้อมจัดทีม -->
+        <div id="assignNewPersonBox" class="hidden space-y-4 rounded-2xl bg-pastel-50/80 border border-pastel-200 p-4">
+          <p class="text-xs font-semibold text-pastel-800">ระบบจะบันทึกประวัติลงใน Sheet Person และบรรจุเข้าตำแหน่งนี้พร้อมกัน</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#7C533E] mb-1">คำนำหน้า</label>
+              <input type="text" id="inlinePrefix" value="พระ" placeholder="พระ / พระมหา / สามเณร" class="input-pastel text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#7C533E] mb-1">ชื่อ *</label>
+              <input type="text" id="inlineFirstName" placeholder="ระบุชื่อ" class="input-pastel text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#7C533E] mb-1">ฉายา</label>
+              <input type="text" id="inlineChaya" placeholder="ระบุฉายา" class="input-pastel text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#7C533E] mb-1">ชื่อเล่น</label>
+              <input type="text" id="inlineNickname" placeholder="ชื่อเล่น" class="input-pastel text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#7C533E] mb-1">พรรษา</label>
+              <input type="number" id="inlinePansa" min="0" placeholder="เช่น 5" class="input-pastel text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#7C533E] mb-1">เบอร์โทร</label>
+              <input type="text" id="inlinePhone" placeholder="08X-XXX-XXXX" class="input-pastel text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#7C533E] mb-1">วันเกิด</label>
+              <input type="date" id="inlineBirthDate" class="input-pastel text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+            <div>
+              <label class="block text-xs font-semibold text-[#7C533E] mb-1">สังกัดเดิม</label>
+              <input type="text" id="inlineOriginTemple" placeholder="วัด/ศูนย์สาขาเดิม" class="input-pastel text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#7C533E] mb-1">อัปโหลดภาพถ่าย</label>
+              <input type="file" id="inlinePhotoInput" accept="image/*" onchange="handlePhotoFileChange(event, 'inline')" class="block w-full text-xs text-[#7C533E] file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-pastel-200 file:text-pastel-900 hover:file:bg-pastel-300 cursor-pointer" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#7C533E] mb-1">หมายเหตุเพิ่มเติม (ถ้ามี)</label>
+          <input type="text" id="assignNoteInput" placeholder="เช่น ดูแลประสานงานจุดพัก / รับผิดชอบอุปกรณ์..." class="input-pastel text-sm" />
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-end gap-2.5 border-t border-pastel-200">
+          <button type="button" onclick="closeModal('assignModal')" class="btn-pastel-soft cursor-pointer px-5 py-2.5 text-sm">ยกเลิก</button>
+          <button type="submit" class="btn-pastel-primary cursor-pointer px-6 py-2.5 text-sm">บันทึกการจัดทีมงาน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: ดูรายละเอียดทั้งหมดและแก้ไข (TEAMWORK / PERSON DETAIL MODAL)
+       ======================================================================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3B1D0E]/40 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-[#FFFDFB] border-2 border-pastel-200 rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-gradient-to-r from-pastel-100 to-amber-50 border-b border-pastel-200 flex items-center justify-between">
+        <h3 id="detailModalTitle" class="text-xl font-bold text-pastel-900">รายละเอียดข้อมูลทีมงาน</h3>
+        <button type="button" onclick="closeModal('detailModal')" class="cursor-pointer w-9 h-9 rounded-full bg-white/80 hover:bg-white text-pastel-800 flex items-center justify-center border border-pastel-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="detailModalBody" class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 4: เพิ่ม/แก้ไข ข้อมูลบุคคล (PERSON MODAL)
+       ======================================================================== -->
+  <div id="personModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3B1D0E]/40 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-[#FFFDFB] border-2 border-pastel-200 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-gradient-to-r from-pastel-100 to-amber-50 border-b border-pastel-200 flex items-center justify-between">
+        <div>
+          <h3 id="personModalTitle" class="text-xl font-bold text-pastel-900">เพิ่มข้อมูลบุคคล (Person)</h3>
+          <p class="text-xs text-[#7C533E]">บันทึกข้อมูลลง Sheet Person และอัปโหลดรูปเข้าโฟลเดอร์ Google Drive</p>
+        </div>
+        <button type="button" onclick="closeModal('personModal')" class="cursor-pointer w-9 h-9 rounded-full bg-white/80 hover:bg-white text-pastel-800 flex items-center justify-center border border-pastel-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="personForm" onsubmit="submitPersonForm(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="personIdInput" />
+
+        <!-- รูปภาพตัวอย่าง + อัปโหลด -->
+        <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-pastel-50 border border-pastel-200">
+          <div id="personModalAvatarBox" class="w-24 h-24 rounded-2xl overflow-hidden bg-pastel-100 border-2 border-white shadow-md shrink-0 flex items-center justify-center">
+          </div>
+          <div class="flex-1 space-y-2 w-full">
+            <label class="block text-xs font-semibold text-[#7C533E]">ภาพถ่ายทีมงาน (อัปโหลดใหม่ หรือวางลิงก์รูปภาพ)</label>
+            <input type="file" id="personPhotoFile" accept="image/*" onchange="handlePhotoFileChange(event, 'modal')" class="block w-full text-xs text-[#7C533E] file:mr-3 file:py-1.5 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-pastel-200 file:text-pastel-900 hover:file:bg-pastel-300 cursor-pointer" />
+            <input type="text" id="personPhotoUrlInput" placeholder="ลิงก์รูปภาพ Google Drive (ถ้ามีอยู่แล้ว)" oninput="updatePersonModalPhotoPreview()" class="input-pastel text-xs py-1.5" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-[#7C533E] mb-1">คำนำหน้า</label>
+            <input type="text" id="personPrefixInput" value="พระ" placeholder="พระ / พระมหา / สามเณร" class="input-pastel" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#7C533E] mb-1">ชื่อ *</label>
+            <input type="text" id="personFirstNameInput" required placeholder="ระบุชื่อ" class="input-pastel" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#7C533E] mb-1">ฉายา</label>
+            <input type="text" id="personChayaInput" placeholder="ระบุฉายา" class="input-pastel" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-[#7C533E] mb-1">ชื่อเล่น</label>
+            <input type="text" id="personNicknameInput" placeholder="ระบุชื่อเล่น" class="input-pastel" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#7C533E] mb-1">พรรษา</label>
+            <input type="number" id="personPansaInput" min="0" placeholder="จำนวนพรรษา" class="input-pastel" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#7C533E] mb-1">วันเกิด</label>
+            <input type="date" id="personBirthDateInput" class="input-pastel" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-[#7C533E] mb-1">สังกัดเดิม</label>
+            <input type="text" id="personOriginInput" placeholder="วัด / ศูนย์สาขาเดิม" class="input-pastel" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#7C533E] mb-1">เบอร์โทร</label>
+            <input type="text" id="personPhoneInput" placeholder="08X-XXX-XXXX" class="input-pastel" />
+          </div>
+        </div>
+
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-pastel-200">
+          <button type="button" id="deletePersonBtn" onclick="confirmDeletePerson()" class="hidden cursor-pointer px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 transition-colors">
+            ลบประวัติบุคคลนี้
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeModal('personModal')" class="btn-pastel-soft cursor-pointer px-5 py-2.5 text-sm">ยกเลิก</button>
+            <button type="submit" class="btn-pastel-primary cursor-pointer px-6 py-2.5 text-sm">บันทึกข้อมูลบุคคล</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 5: เพิ่ม/แก้ไข ปีที่เดิน (YEAR MODAL)
+       ======================================================================== -->
+  <div id="yearModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3B1D0E]/40 backdrop-blur-sm p-4">
+    <div class="bg-[#FFFDFB] border-2 border-pastel-200 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-gradient-to-r from-pastel-100 to-amber-50 border-b border-pastel-200 flex items-center justify-between">
+        <h3 id="yearModalTitle" class="text-xl font-bold text-pastel-900">เพิ่มปีที่เดินธรรมยาตรา</h3>
+        <button type="button" onclick="closeModal('yearModal')" class="cursor-pointer w-9 h-9 rounded-full bg-white/80 hover:bg-white text-pastel-800 flex items-center justify-center border border-pastel-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="submitYearForm(event)" class="p-6 space-y-4">
+        <input type="hidden" id="yearIdInput" />
+        <input type="hidden" id="yearOldNameInput" />
+        <div>
+          <label class="block text-xs font-semibold text-[#7C533E] mb-1">ชื่อปีที่เดิน *</label>
+          <input type="text" id="yearNameInput" required placeholder="เช่น ธยต. ปีที่ 15" class="input-pastel font-semibold" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#7C533E] mb-1">หมายเหตุ</label>
+          <input type="text" id="yearNoteInput" placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)" class="input-pastel text-sm" />
+        </div>
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-pastel-200">
+          <button type="button" id="deleteYearBtn" onclick="confirmDeleteYear()" class="hidden cursor-pointer px-4 py-2 rounded-full text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200">
+            ลบปีนี้
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeModal('yearModal')" class="btn-pastel-soft cursor-pointer px-4 py-2 text-sm">ยกเลิก</button>
+            <button type="submit" class="btn-pastel-primary cursor-pointer px-5 py-2 text-sm">บันทึกปีที่เดิน</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 6: เพิ่ม/แก้ไข โครงสร้างทีมงาน (STRUCTOR MODAL)
+       ======================================================================== -->
+  <div id="structorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3B1D0E]/40 backdrop-blur-sm p-4">
+    <div class="bg-[#FFFDFB] border-2 border-pastel-200 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-gradient-to-r from-pastel-100 to-amber-50 border-b border-pastel-200 flex items-center justify-between">
+        <h3 id="structorModalTitle" class="text-xl font-bold text-pastel-900">เพิ่มตำแหน่งโครงสร้าง</h3>
+        <button type="button" onclick="closeModal('structorModal')" class="cursor-pointer w-9 h-9 rounded-full bg-white/80 hover:bg-white text-pastel-800 flex items-center justify-center border border-pastel-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="submitStructorForm(event)" class="p-6 space-y-4">
+        <input type="hidden" id="structorOriginalIdInput" />
+        <div>
+          <label class="block text-xs font-semibold text-[#7C533E] mb-1">รหัสตำแหน่ง (ID) *</label>
+          <input type="text" id="structorIdInput" required placeholder="เช่น TW-046" class="input-pastel font-mono font-semibold" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#7C533E] mb-1">ฝ่าย *</label>
+          <input type="text" id="structorDeptInput" list="deptSuggestions" required placeholder="เช่น ประสานงาน, สนับสนุน, ทีม A" class="input-pastel" />
+          <datalist id="deptSuggestions">
+            <option value="ประสานงาน"></option>
+            <option value="สนับสนุน"></option>
+            <option value="ทีม A"></option>
+            <option value="ทีม B"></option>
+            <option value="ทีม C"></option>
+            <option value="ทีม D"></option>
+          </datalist>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#7C533E] mb-1">ตำแหน่ง *</label>
+          <input type="text" id="structorPosInput" required placeholder="เช่น หน.ทีม / รอง หน.ทีม / ทีมงาน" class="input-pastel" />
+        </div>
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-pastel-200">
+          <button type="button" id="deleteStructorBtn" onclick="confirmDeleteStructor()" class="hidden cursor-pointer px-4 py-2 rounded-full text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200">
+            ลบตำแหน่ง
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeModal('structorModal')" class="btn-pastel-soft cursor-pointer px-4 py-2 text-sm">ยกเลิก</button>
+            <button type="submit" class="btn-pastel-primary cursor-pointer px-5 py-2 text-sm">บันทึกตำแหน่ง</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 7: ดูรายชื่อเจาะลึกตามฝ่าย / ประวัติความถี่ (SUMMARY DRILLDOWN MODAL)
+       ======================================================================== -->
+  <div id="drilldownModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3B1D0E]/40 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-[#FFFDFB] border-2 border-pastel-200 rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-gradient-to-r from-pastel-100 to-amber-50 border-b border-pastel-200 flex items-center justify-between">
+        <div>
+          <h3 id="drilldownTitle" class="text-xl font-bold text-pastel-900">รายละเอียดข้อมูลสรุป</h3>
+          <p id="drilldownSubtitle" class="text-xs text-[#7C533E]"></p>
+        </div>
+        <button type="button" onclick="closeModal('drilldownModal')" class="cursor-pointer w-9 h-9 rounded-full bg-white/80 hover:bg-white text-pastel-800 flex items-center justify-center border border-pastel-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="drilldownBody" class="p-6 max-h-[80vh] overflow-y-auto">
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 8: ตั้งค่า API URL & สร้างตาราง Sheet อัตโนมัติ (SETUP MODAL)
+       ======================================================================== -->
+  <div id="apiSetupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#3B1D0E]/40 backdrop-blur-sm p-4">
+    <div class="bg-[#FFFDFB] border-2 border-pastel-200 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-gradient-to-r from-pastel-100 to-amber-50 border-b border-pastel-200 flex items-center justify-between">
+        <h3 class="text-xl font-bold text-pastel-900">ตั้งค่าการเชื่อมต่อ & เตรียม Sheet</h3>
+        <button type="button" onclick="closeModal('apiSetupModal')" class="cursor-pointer w-9 h-9 rounded-full bg-white/80 hover:bg-white text-pastel-800 flex items-center justify-center border border-pastel-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#7C533E] mb-1">Google Apps Script Web App URL (<code class="font-mono">/exec</code>)</label>
+          <input type="url" id="runtimeApiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="input-pastel text-xs font-mono" />
+          <p class="text-xs text-[#7C533E] mt-1.5">ก่อนอัปโหลดขึ้น Netlify แนะนำให้แก้ไขตัวแปร <code class="font-mono text-pastel-800">APP_CONFIG_API_URL</code> ในไฟล์ <code class="font-mono">index.html</code> ให้เรียบร้อย</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-pastel-50 border border-pastel-200 space-y-2">
+          <p class="text-xs font-semibold text-pastel-900">คำสั่งสร้าง/ตรวจสอบตาราง Google Sheet ทั้งหมดอัตโนมัติ</p>
+          <p class="text-xs text-[#7C533E]">กดปุ่มด้านล่างเพื่อสั่งให้ GAS สร้าง Sheet <code class="font-mono">Person</code>, <code class="font-mono">Structor</code> (TW-001 ถึง TW-045), <code class="font-mono">Years</code> และ <code class="font-mono">Teamwork</code> ทันที</p>
+          <button type="button" onclick="triggerInitDatabase()" class="btn-pastel-soft cursor-pointer w-full py-2 text-xs sm:text-sm flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+            <span>สั่งสร้าง/ตรวจสอบ Sheet ทั้งหมด (Init Database)</span>
+          </button>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2 border-t border-pastel-200">
+          <button type="button" onclick="clearRuntimeApiUrl()" class="btn-pastel-soft cursor-pointer px-4 py-2 text-xs sm:text-sm">รีเซ็ตค่า</button>
+          <button type="button" onclick="saveRuntimeApiUrl()" class="btn-pastel-primary cursor-pointer px-5 py-2 text-xs sm:text-sm">บันทึกและเชื่อมต่อ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 9: ยืนยันการลบ (CONFIRMATION MODAL)
+       ======================================================================== -->
+  <div id="confirmModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-[#3B1D0E]/45 backdrop-blur-sm p-4">
+    <div class="bg-white border-2 border-pastel-200 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      </div>
+      <div class="space-y-1">
+        <h4 id="confirmModalTitle" class="text-lg font-bold text-pastel-900">ยืนยันการทำรายการ</h4>
+        <p id="confirmModalMessage" class="text-sm text-[#7C533E]"></p>
+      </div>
+      <div class="flex items-center justify-center gap-2.5 pt-2">
+        <button type="button" onclick="closeModal('confirmModal')" class="btn-pastel-soft cursor-pointer px-5 py-2 text-sm">ยกเลิก</button>
+        <button type="button" id="confirmModalAcceptBtn" class="cursor-pointer px-5 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-md transition-colors">ยืนยันลบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[110] space-y-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT APPLICATION LOGIC (แยกตัวแปรเป็น SET สะดวกในการแก้ไข)
+       ======================================================================== -->
+  <script>
+    // ==========================================================================
+    // SET 1: ตัวแปรตั้งค่า URL ของ Google Apps Script API (แก้ไขค่าเริ่มต้นก่อน Upload)
+    // ==========================================================================
+    const APP_CONFIG_API_URL = 'XXXX';
+
+    // ==========================================================================
+    // SET 2: ตั้งค่าข้อมูลระบบและคีย์จัดเก็บในเบราว์เซอร์ (FRONTEND APP SET)
+    // ==========================================================================
+    const FRONTEND_APP_SET = {
+      APP_NAME: 'V-Flow กิจกรรมพิเศษ ธยต.',
+      STORAGE_API_OVERRIDE_KEY: 'VFLOW_RUNTIME_API_URL',
+      PHOTO_MAX_DIMENSION: 900,
+      PHOTO_QUALITY: 0.84,
+      DEFAULT_YEAR_FALLBACK: 'ธยต. ปีที่ 15'
+    };
+
+    // ==========================================================================
+    // SET 3: ตั้งค่าสีป้ายกำกับของแต่ละฝ่าย (DEPARTMENT THEME SET)
+    // ==========================================================================
+    const DEPT_BADGE_SET = {
+      'ประสานงาน': { bg: 'bg-orange-100', text: 'text-orange-900', border: 'border-orange-300', bar: 'bg-orange-500' },
+      'สนับสนุน':  { bg: 'bg-amber-100',  text: 'text-amber-900',  border: 'border-amber-300',  bar: 'bg-amber-500' },
+      'ทีม A':     { bg: 'bg-rose-100',   text: 'text-rose-900',   border: 'border-rose-300',   bar: 'bg-rose-400' },
+      'ทีม B':     { bg: 'bg-peach-100 bg-[#FFE8D6]', text: 'text-[#8C3B11]', border: 'border-[#FDBA74]', bar: 'bg-[#FB923C]' },
+      'ทีม C':     { bg: 'bg-yellow-100', text: 'text-yellow-900', border: 'border-yellow-300', bar: 'bg-yellow-500' },
+      'ทีม D':     { bg: 'bg-red-100',    text: 'text-red-900',    border: 'border-red-200',    bar: 'bg-red-400' },
+      'DEFAULT':   { bg: 'bg-pastel-100', text: 'text-pastel-900', border: 'border-pastel-200', bar: 'bg-pastel-500' }
+    };
+
+    // ==========================================================================
+    // SET 4: โครงสร้างข้อมูลตัวอย่างเริ่มต้น (ใช้เฉพาะตอนยังไม่ได้ใส่ API URL)
+    // ==========================================================================
+    const DEMO_SEED_SET = {
+      latestYear: 'ธยต. ปีที่ 15',
+      years: [
+        { id: 'YR-001', yearName: 'ธยต. ปีที่ 14', note: 'ข้อมูลย้อนหลัง' },
+        { id: 'YR-002', yearName: 'ธยต. ปีที่ 15', note: 'ปีล่าสุด' }
+      ],
+      structor: [
+        { id: 'TW-001', department: 'ประสานงาน', position: 'หน.V-Flow' },
+        { id: 'TW-002', department: 'ประสานงาน', position: 'รอง หน.V-Flow' },
+        { id: 'TW-003', department: 'ประสานงาน', position: 'ไมค์กลาง1' },
+        { id: 'TW-004', department: 'ประสานงาน', position: 'ไมค์กลาง2' },
+        { id: 'TW-005', department: 'สนับสนุน', position: 'หน.ส่วน สน.' },
+        { id: 'TW-006', department: 'สนับสนุน', position: 'ทีม สน.' },
+        { id: 'TW-007', department: 'สนับสนุน', position: 'ทีม สน.' },
+        { id: 'TW-008', department: 'สนับสนุน', position: 'ทีม สน.' },
+        { id: 'TW-009', department: 'สนับสนุน', position: 'ทีม สน.' },
+        { id: 'TW-010', department: 'ทีม A', position: 'หน.ทีม' },
+        { id: 'TW-011', department: 'ทีม A', position: 'รอง หน.ทีม' },
+        { id: 'TW-012', department: 'ทีม A', position: 'ทีมงาน' },
+        { id: 'TW-013', department: 'ทีม A', position: 'ทีมงาน' },
+        { id: 'TW-014', department: 'ทีม A', position: 'ทีมงาน' },
+        { id: 'TW-015', department: 'ทีม A', position: 'ทีมงาน' },
+        { id: 'TW-016', department: 'ทีม A', position: 'ทีมงาน' },
+        { id: 'TW-017', department: 'ทีม A', position: 'ทีมงาน' },
+        { id: 'TW-018', department: 'ทีม A', position: 'ทีมงาน' },
+        { id: 'TW-019', department: 'ทีม B', position: 'หน.ทีม' },
+        { id: 'TW-020', department: 'ทีม B', position: 'รอง หน.ทีม' },
+        { id: 'TW-021', department: 'ทีม B', position: 'ทีมงาน' },
+        { id: 'TW-022', department: 'ทีม B', position: 'ทีมงาน' },
+        { id: 'TW-023', department: 'ทีม B', position: 'ทีมงาน' },
+        { id: 'TW-024', department: 'ทีม B', position: 'ทีมงาน' },
+        { id: 'TW-025', department: 'ทีม B', position: 'ทีมงาน' },
+        { id: 'TW-026', department: 'ทีม B', position: 'ทีมงาน' },
+        { id: 'TW-027', department: 'ทีม B', position: 'ทีมงาน' },
+        { id: 'TW-028', department: 'ทีม C', position: 'หน.ทีม' },
+        { id: 'TW-029', department: 'ทีม C', position: 'รอง หน.ทีม' },
+        { id: 'TW-030', department: 'ทีม C', position: 'ทีมงาน' },
+        { id: 'TW-031', department: 'ทีม C', position: 'ทีมงาน' },
+        { id: 'TW-032', department: 'ทีม C', position: 'ทีมงาน' },
+        { id: 'TW-033', department: 'ทีม C', position: 'ทีมงาน' },
+        { id: 'TW-034', department: 'ทีม C', position: 'ทีมงาน' },
+        { id: 'TW-035', department: 'ทีม C', position: 'ทีมงาน' },
+        { id: 'TW-036', department: 'ทีม C', position: 'ทีมงาน' },
+        { id: 'TW-037', department: 'ทีม D', position: 'หน.ทีม' },
+        { id: 'TW-038', department: 'ทีม D', position: 'รอง หน.ทีม' },
+        { id: 'TW-039', department: 'ทีม D', position: 'ทีมงาน' },
+        { id: 'TW-040', department: 'ทีม D', position: 'ทีมงาน' },
+        { id: 'TW-041', department: 'ทีม D', position: 'ทีมงาน' },
+        { id: 'TW-042', department: 'ทีม D', position: 'ทีมงาน' },
+        { id: 'TW-043', department: 'ทีม D', position: 'ทีมงาน' },
+        { id: 'TW-044', department: 'ทีม D', position: 'ทีมงาน' },
+        { id: 'TW-045', department: 'ทีม D', position: 'ทีมงาน' }
+      ],
+      persons: [
+        { id: 'PS-001', prefix: 'พระมหา', firstName: 'ธนวัฒน์', chaya: 'ธมฺมโชโต', nickname: 'หลวงพี่ต้น', birthDate: '1996-04-12', originTemple: 'วัดพระธรรมกาย', phone: '081-234-5678', pansa: '8', photoRaw: '', photoUrl: '' },
+        { id: 'PS-002', prefix: 'พระ', firstName: 'กิตติพงศ์', chaya: 'ปญฺญาวโร', nickname: 'หลวงพี่กิต', birthDate: '1998-08-21', originTemple: 'ศูนย์อบรมเยาวชน', phone: '089-876-5432', pansa: '5', photoRaw: '', photoUrl: '' },
+        { id: 'PS-003', prefix: 'พระ', firstName: 'ณัฐพล', chaya: 'สุทฺธิจิตฺโต', nickname: 'หลวงพี่ณัฐ', birthDate: '2000-01-19', originTemple: 'ธุดงคสถานล้านนา', phone: '082-345-6789', pansa: '3', photoRaw: '', photoUrl: '' }
+      ],
+      teamwork: [
+        { id: 'ASG-0001', yearName: 'ธยต. ปีที่ 14', structorId: 'TW-001', personId: 'PS-001', firstName: 'ธนวัฒน์', chaya: 'ธมฺมโชโต', note: '', updatedAt: '' },
+        { id: 'ASG-0002', yearName: 'ธยต. ปีที่ 15', structorId: 'TW-001', personId: 'PS-001', firstName: 'ธนวัฒน์', chaya: 'ธมฺมโชโต', note: 'ดูแลภาพรวมขบวน', updatedAt: '' },
+        { id: 'ASG-0003', yearName: 'ธยต. ปีที่ 15', structorId: 'TW-005', personId: 'PS-002', firstName: 'กิตติพงศ์', chaya: 'ปญฺญาวโร', note: 'ประสานงานส่วนสนับสนุน', updatedAt: '' },
+        { id: 'ASG-0004', yearName: 'ธยต. ปีที่ 15', structorId: 'TW-010', personId: 'PS-003', firstName: 'ณัฐพล', chaya: 'สุทฺธิจิตฺโต', note: 'หัวหน้าทีม A', updatedAt: '' }
+      ]
+    };
+
+    // ==========================================================================
+    // APPLICATION STATE
+    // ==========================================================================
+    const STATE = {
+      activeTab: 'home',
+      manageSubView: 'all',
+      selectedHomeYear: '',
+      selectedHomeDept: 'ALL',
+      selectedSummaryYear: '',
+      assignPersonMode: 'existing',
+      pendingModalPhoto: null,
+      pendingInlinePhoto: null,
+      isDemoMode: false,
+      years: [],
+      structor: [],
+      persons: [],
+      teamwork: []
+    };
+
+    // ==========================================================================
+    // INITIALIZATION & API CLIENT
+    // ==========================================================================
+    function getEffectiveApiUrl() {
+      const configured = String(APP_CONFIG_API_URL || '').trim();
+      if (configured && configured !== 'XXXX') {
+        return configured;
+      }
+      const savedOverride = localStorage.getItem(FRONTEND_APP_SET.STORAGE_API_OVERRIDE_KEY);
+      return savedOverride ? savedOverride.trim() : '';
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      switchMainTab('home');
+      setManageSubView('all');
+      bootstrapApp();
+    });
+
+    async function bootstrapApp() {
+      const apiUrl = getEffectiveApiUrl();
+      if (!apiUrl) {
+        STATE.isDemoMode = true;
+        document.getElementById('unconfiguredBanner').classList.remove('hidden');
+        updateConnectionBadge(false);
+        applyDataBundle(JSON.parse(JSON.stringify(DEMO_SEED_SET)), true);
+        return;
+      }
+
+      STATE.isDemoMode = false;
+      document.getElementById('unconfiguredBanner').classList.add('hidden');
+      await refreshAllData();
+    }
+
+    function updateConnectionBadge(isConnected) {
+      const badge = document.getElementById('connectionBadge');
+      if (!badge) return;
+      if (isConnected) {
+        badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>เชื่อมต่อ Google Sheet แล้ว</span>';
+      } else {
+        badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>โหมดตัวอย่าง (รอกำหนด API)</span>';
+      }
+    }
+
+    function showLoading(title, subtitle) {
+      document.getElementById('loadingModalTitle').textContent = title || 'กำลังประมวลผล...';
+      document.getElementById('loadingModalSub').textContent = subtitle || 'กรุณารอสักครู่ ระบบกำลังซิงค์ข้อมูลกับ Google Sheet';
+      const modal = document.getElementById('loadingModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function hideLoading() {
+      const modal = document.getElementById('loadingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function callGasApi(action, payload, loadingTitle, loadingSubtitle) {
+      const apiUrl = getEffectiveApiUrl();
+
+      // หากยังเป็นโหมดตัวอย่าง (ยังไม่ได้ผูก URL) ให้จำลองการประมวลผลในหน่วยความจำเพื่อให้ทดสอบ UI ได้ครบทุกปุ่ม
+      if (!apiUrl) {
+        showLoading(loadingTitle || 'กำลังประมวลผล (โหมดตัวอย่าง)...', loadingSubtitle || 'กำลังอัปเดตข้อมูลจำลองในหน้าเว็บ');
+        await new Promise(function(r) { setTimeout(r, 380); });
+        try {
+          const res = handleDemoMutation(action, payload || {});
+          hideLoading();
+          return res;
+        } catch (demoErr) {
+          hideLoading();
+          showToast(demoErr.message || String(demoErr), 'error');
+          throw demoErr;
+        }
+      }
+
+      showLoading(loadingTitle || 'กำลังประมวลผล...', loadingSubtitle || 'กำลังเชื่อมต่อ Google Apps Script API');
+      try {
+        let response;
+        if (action === 'getAllData') {
+          const sep = apiUrl.indexOf('?') === -1 ? '?' : '&';
+          response = await fetch(apiUrl + sep + 'action=getAllData&_t=' + Date.now(), {
+            method: 'GET',
+            redirect: 'follow'
+          });
+        } else {
+          const bodyObj = Object.assign({ action: action }, payload || {});
+          response = await fetch(apiUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(bodyObj)
+          });
+        }
+
+        const json = await response.json();
+        hideLoading();
+
+        if (!json || json.status === 'error') {
+          throw new Error((json && json.message) ? json.message : 'เกิดข้อผิดพลาดในการเชื่อมต่อ API');
+        }
+
+        updateConnectionBadge(true);
+        return json;
+      } catch (err) {
+        hideLoading();
+        showToast(err.message || 'ไม่สามารถเชื่อมต่อ API ได้ กรุณาตรวจสอบ URL และการตั้งค่าสิทธิ์ Anyone', 'error');
+        throw err;
+      }
+    }
+
+    async function refreshAllData() {
+      try {
+        const res = await callGasApi('getAllData', {}, 'กำลังโหลดข้อมูล...', 'กำลังดึงข้อมูลล่าสุดจาก Google Sheet');
+        if (res && res.data) {
+          applyDataBundle(res.data, false);
+        }
+      } catch (e) {
+        // แสดง Toast แจ้งเตือนแล้วใน callGasApi
+      }
+    }
+
+    function applyDataBundle(bundle, resetYearToLatest) {
+      STATE.years = Array.isArray(bundle.years) ? bundle.years : [];
+      STATE.structor = Array.isArray(bundle.structor) ? bundle.structor : [];
+      STATE.persons = Array.isArray(bundle.persons) ? bundle.persons : [];
+      STATE.teamwork = Array.isArray(bundle.teamwork) ? bundle.teamwork : [];
+
+      // เรียงโครงสร้างตาม ID เสมอ
+      STATE.structor.sort(function(a, b) {
+        return compareCodeAsc(a.id, b.id);
+      });
+
+      // เรียงปีและกำหนดค่าเริ่มต้นเป็นปีล่าสุด
+      STATE.years.sort(compareYearsAsc);
+      const latestYear = bundle.latestYear || (STATE.years.length ? STATE.years[STATE.years.length - 1].yearName : FRONTEND_APP_SET.DEFAULT_YEAR_FALLBACK);
+
+      const yearNames = STATE.years.map(function(y) { return y.yearName; });
+      if (resetYearToLatest || !STATE.selectedHomeYear || yearNames.indexOf(STATE.selectedHomeYear) === -1) {
+        STATE.selectedHomeYear = latestYear;
+      }
+      if (resetYearToLatest || !STATE.selectedSummaryYear || yearNames.indexOf(STATE.selectedSummaryYear) === -1) {
+        STATE.selectedSummaryYear = latestYear;
+      }
+
+      renderAllViews();
+    }
+
+    function renderAllViews() {
+      populateYearDropdowns();
+      populateDepartmentFilters();
+      renderHomeTab();
+      renderManageYears();
+      renderManageStructor();
+      renderManagePersons();
+      renderSummaryTab();
+      renderFrequencyTable();
+    }
+
+    // ==========================================================================
+    // NAVIGATION & VIEW SWITCHING
+    // ==========================================================================
+    function switchMainTab(tabName) {
+      STATE.activeTab = tabName;
+      ['home', 'manage', 'summary'].forEach(function(t) {
+        const sec = document.getElementById('tab-' + t);
+        if (sec) {
+          sec.classList.toggle('hidden', t !== tabName);
+        }
+      });
+
+      document.querySelectorAll('.tab-nav-btn').forEach(function(btn) {
+        const isCurrent = btn.getAttribute('data-tab-btn') === tabName;
+        if (isCurrent) {
+          btn.className = btn.className.replace(/text-[#7C533E]|hover:text-pastel-900|bg-transparent/g, '').trim() + ' bg-gradient-to-r from-pastel-400 to-pastel-600 text-white shadow-sm';
+        } else {
+          btn.className = btn.className.replace(/bg-gradient-to-r|from-pastel-400|to-pastel-600|text-white|shadow-sm/g, '').trim() + ' bg-transparent text-[#7C533E] hover:text-pastel-900';
+        }
+      });
+    }
+
+    function setManageSubView(sub) {
+      STATE.manageSubView = sub;
+      const map = {
+        years: document.getElementById('manageSectionYears'),
+        structor: document.getElementById('manageSectionStructor'),
+        person: document.getElementById('manageSectionPerson')
+      };
+      Object.keys(map).forEach(function(key) {
+        if (map[key]) {
+          map[key].classList.toggle('hidden', sub !== 'all' && sub !== key);
+        }
+      });
+
+      document.querySelectorAll('.manage-pill').forEach(function(pill) {
+        const active = pill.getAttribute('data-manage-pill') === sub;
+        pill.className = active
+          ? 'manage-pill cursor-pointer px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-pastel-500 text-white shadow-sm'
+          : 'manage-pill cursor-pointer px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-pastel-100 text-pastel-900 hover:bg-pastel-200';
+      });
+    }
+
+    // ==========================================================================
+    // HELPERS: DATA JOINING, AVATAR & FORMATTING
+    // ==========================================================================
+    function findPersonForAssignment(tw) {
+      if (!tw) return null;
+      if (tw.personId) {
+        const byId = STATE.persons.find(function(p) { return p.id === tw.personId; });
+        if (byId) return byId;
+      }
+      if (tw.firstName) {
+        const byName = STATE.persons.find(function(p) {
+          return p.firstName === tw.firstName && (!tw.chaya || p.chaya === tw.chaya);
+        });
+        if (byName) return byName;
+      }
+      return {
+        id: tw.personId || '',
+        prefix: 'พระ',
+        firstName: tw.firstName || '-',
+        chaya: tw.chaya || '',
+        nickname: '',
+        birthDate: '',
+        originTemple: '',
+        phone: '',
+        pansa: '',
+        photoUrl: ''
+      };
+    }
+
+    function getStructorById(structorId) {
+      return STATE.structor.find(function(s) { return s.id === structorId; }) || null;
+    }
+
+    function getOrderedDepartments() {
+      const seen = [];
+      STATE.structor.forEach(function(s) {
+        const d = s.department || 'ไม่ระบุฝ่าย';
+        if (seen.indexOf(d) === -1) seen.push(d);
+      });
+      return seen;
+    }
+
+    function getDeptTheme(deptName) {
+      return DEPT_BADGE_SET[deptName] || DEPT_BADGE_SET.DEFAULT;
+    }
+
+    function extractDriveFileId(rawUrl) {
+      if (!rawUrl) return '';
+      const str = String(rawUrl).trim();
+      const m1 = str.match(/\/d\/([a-zA-Z0-9_-]{20,})/);
+      if (m1 && m1[1]) return m1[1];
+      const m2 = str.match(/[?&]id=([a-zA-Z0-9_-]{20,})/);
+      if (m2 && m2[1]) return m2[1];
+      if (/^[a-zA-Z0-9_-]{25,}$/.test(str)) return str;
+      return '';
+    }
+
+    function resolveDisplayPhotoUrl(person) {
+      if (!person) return '';
+      const candidate = person.photoUrl || person.photoRaw || '';
+      if (!candidate) return '';
+      if (/^data:image\//i.test(candidate)) return candidate;
+      const driveId = extractDriveFileId(candidate);
+      if (driveId) {
+        return 'https://lh3.googleusercontent.com/d/' + driveId;
+      }
+      return candidate;
+    }
+
+    function handleAvatarFallback(imgEl, rawSource, fallbackInitial) {
+      const stage = imgEl.getAttribute('data-fb-stage') || '0';
+      const fileId = extractDriveFileId(rawSource);
+      if (stage === '0' && fileId) {
+        imgEl.setAttribute('data-fb-stage', '1');
+        imgEl.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(fileId) + '&sz=w400';
+        return;
+      }
+      const parent = imgEl.parentElement;
+      if (parent) {
+        parent.innerHTML = '<span class="font-display font-bold text-pastel-800 text-sm select-none">' + escapeHtml(fallbackInitial || 'VF') + '</span>';
+      }
+    }
+
+    function renderMonkAvatarHtml(person, sizeClass) {
+      const sz = sizeClass || 'w-11 h-11';
+      const url = resolveDisplayPhotoUrl(person);
+      const initial = ((person && (person.nickname || person.firstName)) ? String(person.nickname || person.firstName).trim().charAt(0) : 'พ');
+      const rawSrc = (person && (person.photoRaw || person.photoUrl)) || '';
+
+      if (url) {
+        return (
+          '<div class="' + sz + ' rounded-2xl overflow-hidden bg-pastel-100 border border-pastel-200 flex items-center justify-center shrink-0 shadow-sm">' +
+            '<img src="' + escapeAttr(url) + '" alt="ภาพถ่าย" loading="lazy" class="w-full h-full object-cover" onerror="handleAvatarFallback(this, \'' + escapeJsStr(rawSrc) + '\', \'' + escapeJsStr(initial) + '\')" />' +
+          '</div>'
+        );
+      }
+
+      return (
+        '<div class="' + sz + ' rounded-2xl bg-gradient-to-br from-pastel-100 to-pastel-200 border border-pastel-300 flex items-center justify-center shrink-0 shadow-sm">' +
+          '<span class="font-display font-bold text-pastel-800 text-sm select-none">' + escapeHtml(initial) + '</span>' +
+        '</div>'
+      );
+    }
+
+    function populateYearDropdowns() {
+      const homeSel = document.getElementById('homeYearSelect');
+      const sumSel = document.getElementById('summaryYearSelect');
+      const reversedYears = STATE.years.slice().reverse(); // แสดงปีล่าสุดอยู่บนสุดของรายการ
+
+      const buildOptions = function(selectedVal) {
+        if (reversedYears.length === 0) {
+          return '<option value="' + escapeAttr(FRONTEND_APP_SET.DEFAULT_YEAR_FALLBACK) + '">' + escapeHtml(FRONTEND_APP_SET.DEFAULT_YEAR_FALLBACK) + '</option>';
+        }
+        return reversedYears.map(function(y, idx) {
+          const isLatest = idx === 0;
+          const label = y.yearName + (isLatest ? ' (ปีล่าสุด)' : '');
+          const sel = y.yearName === selectedVal ? ' selected' : '';
+          return '<option value="' + escapeAttr(y.yearName) + '"' + sel + '>' + escapeHtml(label) + '</option>';
+        }).join('');
+      };
+
+      if (homeSel) homeSel.innerHTML = buildOptions(STATE.selectedHomeYear);
+      if (sumSel) sumSel.innerHTML = buildOptions(STATE.selectedSummaryYear);
+    }
+
+    function populateDepartmentFilters() {
+      const depts = getOrderedDepartments();
+      const filterIds = ['structorDeptFilter', 'assignDeptFilter'];
+      filterIds.forEach(function(elId) {
+        const sel = document.getElementById(elId);
+        if (!sel) return;
+        const current = sel.value || 'ALL';
+        sel.innerHTML = '<option value="ALL">ทุกฝ่าย</option>' + depts.map(function(d) {
+          return '<option value="' + escapeAttr(d) + '"' + (d === current ? ' selected' : '') + '>' + escapeHtml(d) + '</option>';
+        }).join('');
+      });
+    }
+
+    // ==========================================================================
+    // TAB 1: HOME RENDERING & ACTIONS
+    // ==========================================================================
+    function onChangeHomeYear(yearVal) {
+      STATE.selectedHomeYear = yearVal;
+      STATE.selectedHomeDept = 'ALL';
+      renderHomeTab();
+    }
+
+    function setHomeDeptFilter(dept) {
+      STATE.selectedHomeDept = dept;
+      renderHomeTab();
+    }
+
+    function getAssignedRowsForYear(yearName) {
+      // เรียงตาม ID ของ Sheet 'Structor' เสมอ และถ้ายังไม่มีคนบรรจุ ไม่ต้องแสดง
+      const twByYear = STATE.teamwork.filter(function(t) {
+        return t.yearName === yearName && (t.personId || t.firstName);
+      });
+
+      const structorIndexMap = {};
+      STATE.structor.forEach(function(s, idx) {
+        structorIndexMap[s.id] = idx;
+      });
+
+      const enriched = twByYear.map(function(tw) {
+        const st = getStructorById(tw.structorId);
+        const person = findPersonForAssignment(tw);
+        return {
+          teamwork: tw,
+          structor: st || { id: tw.structorId || '-', department: 'ไม่ระบุฝ่าย', position: tw.structorId || '-' },
+          person: person,
+          sortOrder: Object.prototype.hasOwnProperty.call(structorIndexMap, tw.structorId)
+            ? structorIndexMap[tw.structorId]
+            : 999999
+        };
+      });
+
+      enriched.sort(function(a, b) {
+        if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
+        return compareCodeAsc(a.structor.id, b.structor.id);
+      });
+
+      return enriched;
+    }
+
+    function renderHomeTab() {
+      const year = STATE.selectedHomeYear;
+      const assignedAll = getAssignedRowsForYear(year);
+      const depts = getOrderedDepartments();
+
+      // นับยอดแต่ละฝ่าย + โควตาจาก Structor
+      const deptCounts = {};
+      const deptQuota = {};
+      depts.forEach(function(d) {
+        deptCounts[d] = 0;
+        deptQuota[d] = 0;
+      });
+      STATE.structor.forEach(function(s) {
+        const d = s.department || 'ไม่ระบุฝ่าย';
+        deptQuota[d] = (deptQuota[d] || 0) + 1;
+      });
+      assignedAll.forEach(function(item) {
+        const d = item.structor.department || 'ไม่ระบุฝ่าย';
+        deptCounts[d] = (deptCounts[d] || 0) + 1;
+      });
+
+      // Render Department Counter Pills
+      const countersEl = document.getElementById('homeDeptCounters');
+      const isAllActive = STATE.selectedHomeDept === 'ALL';
+      let cardsHtml = (
+        '<button type="button" onclick="setHomeDeptFilter(\'ALL\')" class="cursor-pointer text-left p-3.5 rounded-2xl border transition-all ' +
+          (isAllActive ? 'bg-gradient-to-br from-pastel-400 to-pastel-600 text-white border-pastel-500 shadow-md' : 'bg-white hover:bg-pastel-50 border-pastel-200 text-pastel-900') + '">' +
+          '<p class="text-xs font-medium ' + (isAllActive ? 'text-white/90' : 'text-[#7C533E]') + '">รวมบรรจุแล้ว</p>' +
+          '<div class="mt-1 flex items-baseline justify-between">' +
+            '<span class="font-display text-2xl font-bold">' + assignedAll.length + '</span>' +
+            '<span class="text-xs ' + (isAllActive ? 'text-white/85' : 'text-[#7C533E]') + '">/ ' + STATE.structor.length + ' อัตรา</span>' +
+          '</div>' +
+        '</button>'
+      );
+
+      depts.forEach(function(dept) {
+        const active = STATE.selectedHomeDept === dept;
+        const count = deptCounts[dept] || 0;
+        const quota = deptQuota[dept] || 0;
+        cardsHtml += (
+          '<button type="button" onclick="setHomeDeptFilter(\'' + escapeJsStr(dept) + '\')" class="cursor-pointer text-left p-3.5 rounded-2xl border transition-all ' +
+            (active ? 'bg-gradient-to-br from-pastel-400 to-pastel-600 text-white border-pastel-500 shadow-md' : 'bg-white hover:bg-pastel-50 border-pastel-200 text-pastel-900') + '">' +
+            '<p class="text-xs font-semibold truncate ' + (active ? 'text-white/90' : 'text-[#7C533E]') + '">' + escapeHtml(dept) + '</p>' +
+            '<div class="mt-1 flex items-baseline justify-between">' +
+              '<span class="font-display text-2xl font-bold">' + count + '</span>' +
+              '<span class="text-xs ' + (active ? 'text-white/85' : 'text-[#7C533E]') + '">/ ' + quota + '</span>' +
+            '</div>' +
+          '</button>'
+        );
+      });
+      countersEl.innerHTML = cardsHtml;
+
+      document.getElementById('homeActiveDeptBadge').textContent =
+        STATE.selectedHomeDept === 'ALL' ? ('ทุกฝ่าย • ' + year) : (STATE.selectedHomeDept + ' • ' + year);
+
+      // กรองตามฝ่ายและคำค้นหา
+      const keyword = String(document.getElementById('homeSearchInput').value || '').trim().toLowerCase();
+      const filtered = assignedAll.filter(function(item) {
+        if (STATE.selectedHomeDept !== 'ALL' && item.structor.department !== STATE.selectedHomeDept) {
+          return false;
+        }
+        if (!keyword) return true;
+        const hay = [
+          item.structor.id,
+          item.structor.department,
+          item.structor.position,
+          item.person.prefix,
+          item.person.firstName,
+          item.person.chaya,
+          item.person.nickname
+        ].join(' ').toLowerCase();
+        return hay.indexOf(keyword) !== -1;
+      });
+
+      const tbody = document.getElementById('homeTeamworkTbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = (
+          '<tr>' +
+            '<td colspan="7" class="py-14 px-4 text-center">' +
+              '<div class="max-w-sm mx-auto space-y-2">' +
+                '<div class="w-14 h-14 rounded-2xl bg-pastel-100 text-pastel-600 mx-auto flex items-center justify-center">' +
+                  '<svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>' +
+                '</div>' +
+                '<p class="font-semibold text-pastel-900">ยังไม่มีรายชื่อทีมงานที่บรรจุในเงื่อนไขที่เลือก</p>' +
+                '<p class="text-xs text-[#7C533E]">ตำแหน่งที่ยังว่างจะไม่ถูกแสดงในตาราง กดปุ่ม "เพิ่มการจัดทีมงาน" ด้านล่างเพื่อบรรจุรายชื่อ</p>' +
+              '</div>' +
+            '</td>' +
+          '</tr>'
+        );
+      } else {
+        tbody.innerHTML = filtered.map(function(item) {
+          const theme = getDeptTheme(item.structor.department);
+          const p = item.person;
+          return (
+            '<tr onclick="openTeamworkDetailModal(\'' + escapeJsStr(item.teamwork.id) + '\')" class="cursor-pointer">' +
+              '<td class="py-3.5 px-4 whitespace-nowrap">' +
+                '<div class="flex flex-col items-start gap-1">' +
+                  '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ' + theme.bg + ' ' + theme.text + ' ' + theme.border + '">' + escapeHtml(item.structor.department) + '</span>' +
+                  '<span class="text-[11px] font-mono text-[#7C533E]">' + escapeHtml(item.structor.id) + '</span>' +
+                '</div>' +
+              '</td>' +
+              '<td class="py-3.5 px-4 font-semibold text-pastel-900 whitespace-nowrap">' + escapeHtml(item.structor.position) + '</td>' +
+              '<td class="py-3.5 px-4">' +
+                '<div class="flex items-center gap-2.5">' +
+                  renderMonkAvatarHtml(p, 'w-11 h-11') +
+                  '<span class="text-xs font-semibold text-[#7C533E] whitespace-nowrap">' + escapeHtml(p.prefix || 'พระ') + '</span>' +
+                '</div>' +
+              '</td>' +
+              '<td class="py-3.5 px-4 font-semibold text-pastel-900 whitespace-nowrap">' + escapeHtml(p.firstName || '-') + '</td>' +
+              '<td class="py-3.5 px-4 text-[#5A3826] whitespace-nowrap">' + escapeHtml(p.chaya || '-') + '</td>' +
+              '<td class="py-3.5 px-4 whitespace-nowrap">' +
+                (p.nickname ? '<span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-xs font-medium">' + escapeHtml(p.nickname) + '</span>' : '<span class="text-xs text-gray-400">-</span>') +
+              '</td>' +
+              '<td class="py-3.5 px-4 text-center whitespace-nowrap">' +
+                '<button type="button" onclick="event.stopPropagation(); openTeamworkDetailModal(\'' + escapeJsStr(item.teamwork.id) + '\')" class="btn-pastel-soft cursor-pointer px-3.5 py-1.5 text-xs inline-flex items-center gap-1">' +
+                  '<span>ดูทั้งหมด / แก้ไข</span>' +
+                '</button>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      document.getElementById('homeFooterSummary').textContent =
+        'บรรจุแล้ว ' + assignedAll.length + ' ตำแหน่ง จากโครงสร้างทั้งหมด ' + STATE.structor.length + ' ตำแหน่ง (' + year + ')';
+    }
+
+    // ==========================================================================
+    // ASSIGN TEAMWORK MODAL & DETAIL MODAL
+    // ==========================================================================
+    function openAssignModal(editTeamworkId, prefillStructorId) {
+      STATE.pendingInlinePhoto = null;
+      document.getElementById('assignForm').reset();
+      document.getElementById('assignIdInput').value = editTeamworkId || '';
+
+      const yearSel = document.getElementById('assignYearSelect');
+      const reversedYears = STATE.years.slice().reverse();
+      yearSel.innerHTML = reversedYears.map(function(y) {
+        return '<option value="' + escapeAttr(y.yearName) + '">' + escapeHtml(y.yearName) + '</option>';
+      }).join('');
+
+      let existingTw = null;
+      if (editTeamworkId) {
+        existingTw = STATE.teamwork.find(function(t) { return t.id === editTeamworkId; }) || null;
+      }
+
+      yearSel.value = existingTw ? existingTw.yearName : STATE.selectedHomeYear;
+      document.getElementById('assignDeptFilter').value = 'ALL';
+      document.getElementById('assignModalTitle').textContent = existingTw ? 'แก้ไขการจัดทีมงาน' : 'เพิ่มการจัดทีมงาน';
+      document.getElementById('assignNoteInput').value = existingTw ? (existingTw.note || '') : '';
+
+      populateAssignStructorOptions(existingTw ? existingTw.structorId : (prefillStructorId || ''));
+      setAssignPersonMode('existing');
+      document.getElementById('assignPersonSearch').value = '';
+      populateAssignPersonOptions(existingTw ? existingTw.personId : '');
+
+      openModal('assignModal');
+    }
+
+    function populateAssignStructorOptions(selectedStructorId) {
+      const yearVal = document.getElementById('assignYearSelect').value;
+      const deptFilter = document.getElementById('assignDeptFilter').value;
+      const editingTwId = document.getElementById('assignIdInput').value;
+      const structorSel = document.getElementById('assignStructorSelect');
+
+      const occupiedMap = {};
+      STATE.teamwork.forEach(function(tw) {
+        if (tw.yearName === yearVal && tw.id !== editingTwId) {
+          const p = findPersonForAssignment(tw);
+          occupiedMap[tw.structorId] = p ? (p.firstName + (p.nickname ? ' (' + p.nickname + ')' : '')) : 'บรรจุแล้ว';
+        }
+      });
+
+      const list = STATE.structor.filter(function(s) {
+        return deptFilter === 'ALL' || s.department === deptFilter;
+      });
+
+      let chosen = selectedStructorId || structorSel.value || '';
+      if (!chosen) {
+        const firstVacant = list.find(function(s) { return !occupiedMap[s.id]; });
+        if (firstVacant) chosen = firstVacant.id;
+      }
+
+      structorSel.innerHTML = list.map(function(s) {
+        const occ = occupiedMap[s.id];
+        const statusLabel = occ ? (' [มีผู้บรรจุ: ' + occ + ']') : ' [ว่าง]';
+        const sel = s.id === chosen ? ' selected' : '';
+        const dis = occ && s.id !== chosen ? ' disabled' : '';
+        return '<option value="' + escapeAttr(s.id) + '"' + sel + dis + '>' +
+          escapeHtml(s.id + ' • ' + s.department + ' — ' + s.position + statusLabel) +
+        '</option>';
+      }).join('');
+    }
+
+    function setAssignPersonMode(mode) {
+      STATE.assignPersonMode = mode;
+      const existingBox = document.getElementById('assignExistingPersonBox');
+      const newBox = document.getElementById('assignNewPersonBox');
+      const btnExist = document.getElementById('modePickExistingBtn');
+      const btnNew = document.getElementById('modeCreateNewBtn');
+
+      if (mode === 'existing') {
+        existingBox.classList.remove('hidden');
+        newBox.classList.add('hidden');
+        btnExist.className = 'cursor-pointer flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-pastel-900 shadow-sm border border-pastel-200';
+        btnNew.className = 'cursor-pointer flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-[#7C533E] hover:text-pastel-900';
+      } else {
+        existingBox.classList.add('hidden');
+        newBox.classList.remove('hidden');
+        btnNew.className = 'cursor-pointer flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-pastel-900 shadow-sm border border-pastel-200';
+        btnExist.className = 'cursor-pointer flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all text-[#7C533E] hover:text-pastel-900';
+      }
+    }
+
+    function populateAssignPersonOptions(selectedPersonId) {
+      const q = String(document.getElementById('assignPersonSearch').value || '').trim().toLowerCase();
+      const sel = document.getElementById('assignPersonSelect');
+      const filtered = STATE.persons.filter(function(p) {
+        if (!q) return true;
+        const hay = [p.id, p.prefix, p.firstName, p.chaya, p.nickname, p.originTemple].join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      const currentId = selectedPersonId || sel.value || (filtered[0] ? filtered[0].id : '');
+      if (filtered.length === 0) {
+        sel.innerHTML = '<option value="">-- ไม่พบรายชื่อ กดปุ่ม "+ เพิ่มบุคคลใหม่เข้า Person" ด้านบน --</option>';
+      } else {
+        sel.innerHTML = filtered.map(function(p) {
+          const text = (p.prefix || 'พระ') + p.firstName + (p.chaya ? ' ' + p.chaya : '') + (p.nickname ? ' (' + p.nickname + ')' : '') + (p.pansa ? ' • พรรษา ' + p.pansa : '');
+          return '<option value="' + escapeAttr(p.id) + '"' + (p.id === currentId ? ' selected' : '') + '>' + escapeHtml(text) + '</option>';
+        }).join('');
+      }
+      renderSelectedPersonPreview();
+    }
+
+    function renderSelectedPersonPreview() {
+      const personId = document.getElementById('assignPersonSelect').value;
+      const box = document.getElementById('assignPersonPreviewCard');
+      const person = STATE.persons.find(function(p) { return p.id === personId; });
+
+      if (!person) {
+        box.innerHTML = '<p class="text-xs text-[#7C533E]">ยังไม่ได้เลือกรายชื่อ หรือหากยังไม่มีชื่อในระบบ สามารถสลับไปแท็บ "+ เพิ่มบุคคลใหม่เข้า Person" ได้ทันที</p>';
+        return;
+      }
+
+      box.innerHTML = (
+        renderMonkAvatarHtml(person, 'w-16 h-16') +
+        '<div class="space-y-0.5 min-w-0 flex-1">' +
+          '<p class="text-xs font-mono text-[#7C533E]">' + escapeHtml(person.id) + '</p>' +
+          '<p class="font-bold text-pastel-900 truncate">' + escapeHtml((person.prefix || 'พระ') + ' ' + person.firstName + ' ' + (person.chaya || '')) + '</p>' +
+          '<p class="text-xs text-[#7C533E]">ชื่อเล่น: <strong class="text-pastel-900">' + escapeHtml(person.nickname || '-') + '</strong> • พรรษา: <strong class="text-pastel-900">' + escapeHtml(person.pansa || '-') + '</strong> • สังกัด: ' + escapeHtml(person.originTemple || '-') + '</p>' +
+        '</div>'
+      );
+    }
+
+    async function submitAssignForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('assignIdInput').value;
+      const yearName = document.getElementById('assignYearSelect').value;
+      const structorId = document.getElementById('assignStructorSelect').value;
+      const note = document.getElementById('assignNoteInput').value;
+
+      const payload = {
+        id: id,
+        yearName: yearName,
+        structorId: structorId,
+        note: note
+      };
+
+      if (STATE.assignPersonMode === 'new') {
+        const firstName = String(document.getElementById('inlineFirstName').value || '').trim();
+        if (!firstName) {
+          showToast('กรุณาระบุชื่อบุคคลใหม่', 'error');
+          return;
+        }
+        payload.newPerson = {
+          prefix: document.getElementById('inlinePrefix').value || 'พระ',
+          firstName: firstName,
+          chaya: document.getElementById('inlineChaya').value || '',
+          nickname: document.getElementById('inlineNickname').value || '',
+          pansa: document.getElementById('inlinePansa').value || '',
+          phone: document.getElementById('inlinePhone').value || '',
+          birthDate: document.getElementById('inlineBirthDate').value || '',
+          originTemple: document.getElementById('inlineOriginTemple').value || ''
+        };
+        if (STATE.pendingInlinePhoto) {
+          payload.newPerson.photoBase64 = STATE.pendingInlinePhoto.base64;
+          payload.newPerson.photoMimeType = STATE.pendingInlinePhoto.mimeType;
+        }
+      } else {
+        const personId = document.getElementById('assignPersonSelect').value;
+        if (!personId) {
+          showToast('กรุณาเลือกรายชื่อจาก Person หรือเพิ่มบุคคลใหม่', 'error');
+          return;
+        }
+        payload.personId = personId;
+      }
+
+      try {
+        const res = await callGasApi('saveTeamwork', payload, 'กำลังบันทึกการจัดทีมงาน...', 'กำลังอัปเดตตาราง Teamwork บน Google Sheet');
+        closeModal('assignModal');
+        STATE.selectedHomeYear = yearName;
+        if (res && res.data) applyDataBundle(res.data, false);
+        showToast(res.message || 'บันทึกการจัดทีมงานสำเร็จ');
+      } catch (err) {
+        // handled
+      }
+    }
+
+    function openTeamworkDetailModal(teamworkId) {
+      const tw = STATE.teamwork.find(function(t) { return t.id === teamworkId; });
+      if (!tw) return;
+      const st = getStructorById(tw.structorId) || { id: tw.structorId, department: '-', position: '-' };
+      const p = findPersonForAssignment(tw);
+      const theme = getDeptTheme(st.department);
+
+      const participationCount = STATE.teamwork.filter(function(item) {
+        return (p.id && item.personId === p.id) || (!p.id && item.firstName === p.firstName && item.chaya === p.chaya);
+      }).length;
+
+      const body = document.getElementById('detailModalBody');
+      body.innerHTML = (
+        '<div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 p-4 rounded-2xl bg-pastel-50 border border-pastel-200">' +
+          renderMonkAvatarHtml(p, 'w-24 h-24') +
+          '<div class="text-center sm:text-left space-y-1.5 flex-1">' +
+            '<div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">' +
+              '<span class="px-3 py-0.5 rounded-full text-xs font-semibold border ' + theme.bg + ' ' + theme.text + ' ' + theme.border + '">' + escapeHtml(st.department) + '</span>' +
+              '<span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-white border border-pastel-200 text-pastel-800">' + escapeHtml(st.id) + ' • ' + escapeHtml(st.position) + '</span>' +
+            '</div>' +
+            '<h4 class="text-xl font-bold text-pastel-900">' + escapeHtml((p.prefix || 'พระ') + ' ' + (p.firstName || '-') + ' ' + (p.chaya || '')) + '</h4>' +
+            '<p class="text-sm text-[#7C533E]">ปีที่เดิน: <strong class="text-pastel-900">' + escapeHtml(tw.yearName) + '</strong> • ร่วมกิจกรรมสะสม <strong class="text-pastel-700">' + participationCount + ' ครั้ง</strong></p>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">' +
+          detailInfoBox('รหัสบุคคล', p.id || '-') +
+          detailInfoBox('ชื่อเล่น', p.nickname || '-') +
+          detailInfoBox('พรรษา', p.pansa ? (p.pansa + ' พรรษา') : '-') +
+          detailInfoBox('เบอร์โทรศัพท์', p.phone || '-') +
+          detailInfoBox('วันเกิด', p.birthDate || '-') +
+          detailInfoBox('สังกัดเดิม', p.originTemple || '-') +
+        '</div>' +
+
+        (tw.note ? '<div class="p-3.5 rounded-2xl bg-amber-50/70 border border-pastel-200 text-sm"><span class="font-semibold text-pastel-900">หมายเหตุตำแหน่ง:</span> ' + escapeHtml(tw.note) + '</div>' : '') +
+
+        '<div class="pt-3 border-t border-pastel-200 flex flex-wrap items-center justify-between gap-2">' +
+          '<button type="button" onclick="confirmRemoveTeamwork(\'' + escapeJsStr(tw.id) + '\')" class="cursor-pointer px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200">' +
+            'นำออกจากตำแหน่งปีนี้' +
+          '</button>' +
+          '<div class="flex flex-wrap items-center gap-2 ml-auto">' +
+            (p.id ? '<button type="button" onclick="closeModal(\'detailModal\'); openPersonModal(\'' + escapeJsStr(p.id) + '\')" class="btn-pastel-soft cursor-pointer px-4 py-2 text-xs sm:text-sm">แก้ไขประวัติบุคคล</button>' : '') +
+            '<button type="button" onclick="closeModal(\'detailModal\'); openAssignModal(\'' + escapeJsStr(tw.id) + '\')" class="btn-pastel-primary cursor-pointer px-5 py-2 text-xs sm:text-sm">แก้ไขการจัดทีม</button>' +
+          '</div>' +
+        '</div>'
+      );
+
+      openModal('detailModal');
+    }
+
+    function detailInfoBox(label, val) {
+      return (
+        '<div class="p-3 rounded-2xl bg-white border border-pastel-100">' +
+          '<p class="text-[11px] font-semibold text-[#7C533E]">' + escapeHtml(label) + '</p>' +
+          '<p class="font-semibold text-pastel-900 mt-0.5 break-words">' + escapeHtml(val) + '</p>' +
+        '</div>'
+      );
+    }
+
+    function confirmRemoveTeamwork(twId) {
+      openConfirmModal(
+        'นำรายชื่อออกจากตำแหน่ง',
+        'ต้องการนำรายชื่อนี้ออกจากตำแหน่งในปีที่เลือกใช่หรือไม่? (ประวัติใน Sheet Person จะยังคงอยู่)',
+        async function() {
+          closeModal('detailModal');
+          const res = await callGasApi('deleteTeamwork', { id: twId }, 'กำลังลบรายการจัดทีม...', 'กำลังอัปเดตตาราง Teamwork');
+          if (res && res.data) applyDataBundle(res.data, false);
+          showToast('นำรายชื่อออกจากตำแหน่งเรียบร้อยแล้ว');
+        }
+      );
+    }
+
+    // ==========================================================================
+    // TAB 2: MANAGE DATA (YEARS, STRUCTOR, PERSON)
+    // ==========================================================================
+
+    // --- 2.1 จัดการ ธรรมยาตราปีที่ ---
+    function renderManageYears() {
+      const tbody = document.getElementById('manageYearsTbody');
+      document.getElementById('yearsTotalBadge').textContent = STATE.years.length + ' ปี';
+
+      const countsByYear = {};
+      STATE.teamwork.forEach(function(tw) {
+        if (tw.yearName && (tw.personId || tw.firstName)) {
+          countsByYear[tw.yearName] = (countsByYear[tw.yearName] || 0) + 1;
+        }
+      });
+
+      const listDesc = STATE.years.slice().reverse();
+      if (listDesc.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="py-8 text-center text-sm text-[#7C533E]">ยังไม่มีข้อมูลปีที่เดิน กดปุ่มเพิ่มปีที่เดินด้านล่าง</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = listDesc.map(function(y, idx) {
+        const count = countsByYear[y.yearName] || 0;
+        return (
+          '<tr>' +
+            '<td class="py-3.5 px-5 font-semibold text-pastel-900">' +
+              '<div class="flex items-center gap-2">' +
+                '<span>' + escapeHtml(y.yearName) + '</span>' +
+                (idx === 0 ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-pastel-200 text-pastel-900 font-semibold">ล่าสุด</span>' : '') +
+              '</div>' +
+            '</td>' +
+            '<td class="py-3.5 px-5 text-center">' +
+              '<span class="px-3 py-1 rounded-full text-xs font-bold bg-pastel-100 text-pastel-800 border border-pastel-200">' + count + ' รูป/ท่าน</span>' +
+            '</td>' +
+            '<td class="py-3.5 px-5 text-sm text-[#7C533E] hidden sm:table-cell">' + escapeHtml(y.note || '-') + '</td>' +
+            '<td class="py-3.5 px-5 text-center">' +
+              '<button type="button" onclick="openYearModal(\'' + escapeJsStr(y.yearName) + '\')" class="btn-pastel-soft cursor-pointer px-3.5 py-1.5 text-xs">แก้ไข</button>' +
+            '</td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    function openYearModal(editYearName) {
+      const found = editYearName ? STATE.years.find(function(y) { return y.yearName === editYearName; }) : null;
+      document.getElementById('yearModalTitle').textContent = found ? 'แก้ไขธรรมยาตราปีที่' : 'เพิ่มปีที่เดินธรรมยาตรา';
+      document.getElementById('yearIdInput').value = found ? (found.id || '') : '';
+      document.getElementById('yearOldNameInput').value = found ? found.yearName : '';
+      document.getElementById('yearNameInput').value = found ? found.yearName : suggestNextYearName();
+      document.getElementById('yearNoteInput').value = found ? (found.note || '') : '';
+      document.getElementById('deleteYearBtn').classList.toggle('hidden', !found);
+      openModal('yearModal');
+    }
+
+    function suggestNextYearName() {
+      if (STATE.years.length === 0) return 'ธยต. ปีที่ 15';
+      const latest = STATE.years[STATE.years.length - 1].yearName;
+      const m = latest.match(/(\d+)$/);
+      if (m) {
+        const nextNum = parseInt(m[1], 10) + 1;
+        return latest.replace(/\d+$/, String(nextNum));
+      }
+      return '';
+    }
+
+    async function submitYearForm(e) {
+      e.preventDefault();
+      const payload = {
+        id: document.getElementById('yearIdInput').value,
+        oldYearName: document.getElementById('yearOldNameInput').value,
+        yearName: document.getElementById('yearNameInput').value.trim(),
+        note: document.getElementById('yearNoteInput').value.trim()
+      };
+      try {
+        const res = await callGasApi('saveYear', payload, 'กำลังบันทึกปีที่เดิน...', 'กำลังอัปเดตข้อมูลปีธรรมยาตรา');
+        closeModal('yearModal');
+        if (res && res.savedYear) {
+          STATE.selectedHomeYear = res.savedYear;
+          STATE.selectedSummaryYear = res.savedYear;
+        }
+        if (res && res.data) applyDataBundle(res.data, false);
+        showToast(res.message || 'บันทึกปีที่เดินสำเร็จ');
+      } catch (err) {}
+    }
+
+    function confirmDeleteYear() {
+      const yearName = document.getElementById('yearOldNameInput').value;
+      const id = document.getElementById('yearIdInput').value;
+      openConfirmModal(
+        'ลบรายการปีที่เดิน',
+        'ต้องการลบ "' + yearName + '" และรายการจัดทีมของปีนี้ใช่หรือไม่?',
+        async function() {
+          closeModal('yearModal');
+          const res = await callGasApi('deleteYear', { id: id, yearName: yearName, deleteTeamwork: true }, 'กำลังลบปีที่เดิน...', 'กำลังอัปเดตฐานข้อมูล');
+          if (res && res.data) applyDataBundle(res.data, true);
+          showToast('ลบข้อมูลปีเรียบร้อยแล้ว');
+        }
+      );
+    }
+
+    // --- 2.2 โครงสร้างทีมงาน Structor ---
+    function renderManageStructor() {
+      const deptFilter = document.getElementById('structorDeptFilter').value || 'ALL';
+      const filtered = STATE.structor.filter(function(s) {
+        return deptFilter === 'ALL' || s.department === deptFilter;
+      });
+
+      document.getElementById('structorCountLabel').textContent =
+        'แสดง ' + filtered.length + ' ตำแหน่ง (จากทั้งหมด ' + STATE.structor.length + ' ตำแหน่ง)';
+
+      const tbody = document.getElementById('manageStructorTbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="py-8 text-center text-sm text-[#7C533E]">ไม่พบรายการตำแหน่ง</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function(s) {
+        const theme = getDeptTheme(s.department);
+        return (
+          '<tr>' +
+            '<td class="py-3 px-5 font-mono font-semibold text-pastel-900">' + escapeHtml(s.id) + '</td>' +
+            '<td class="py-3 px-5">' +
+              '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ' + theme.bg + ' ' + theme.text + ' ' + theme.border + '">' + escapeHtml(s.department) + '</span>' +
+            '</td>' +
+            '<td class="py-3 px-5 font-medium text-pastel-900">' + escapeHtml(s.position) + '</td>' +
+            '<td class="py-3 px-5 text-center">' +
+              '<button type="button" onclick="openStructorModal(\'' + escapeJsStr(s.id) + '\')" class="btn-pastel-soft cursor-pointer px-3.5 py-1 text-xs">แก้ไข</button>' +
+            '</td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    function openStructorModal(editId) {
+      const found = editId ? getStructorById(editId) : null;
+      document.getElementById('structorModalTitle').textContent = found ? 'แก้ไขตำแหน่งโครงสร้าง' : 'เพิ่มตำแหน่งใน Structor';
+      document.getElementById('structorOriginalIdInput').value = found ? found.id : '';
+      document.getElementById('structorIdInput').value = found ? found.id : suggestNextStructorId();
+      document.getElementById('structorDeptInput').value = found ? found.department : '';
+      document.getElementById('structorPosInput').value = found ? found.position : '';
+      document.getElementById('deleteStructorBtn').classList.toggle('hidden', !found);
+      openModal('structorModal');
+    }
+
+    function suggestNextStructorId() {
+      let max = 0;
+      STATE.structor.forEach(function(s) {
+        const m = String(s.id || '').match(/(\d+)$/);
+        if (m) {
+          const n = parseInt(m[1], 10);
+          if (n > max) max = n;
+        }
+      });
+      const next = String(max + 1);
+      return 'TW-' + ('000' + next).slice(-Math.max(3, next.length));
+    }
+
+    async function submitStructorForm(e) {
+      e.preventDefault();
+      const payload = {
+        originalId: document.getElementById('structorOriginalIdInput').value,
+        id: document.getElementById('structorIdInput').value.trim(),
+        department: document.getElementById('structorDeptInput').value.trim(),
+        position: document.getElementById('structorPosInput').value.trim()
+      };
+      try {
+        const res = await callGasApi('saveStructor', payload, 'กำลังบันทึกโครงสร้าง...', 'กำลังอัปเดต Sheet Structor');
+        closeModal('structorModal');
+        if (res && res.data) applyDataBundle(res.data, false);
+        showToast(res.message || 'บันทึกโครงสร้างสำเร็จ');
+      } catch (err) {}
+    }
+
+    function confirmDeleteStructor() {
+      const id = document.getElementById('structorOriginalIdInput').value;
+      openConfirmModal(
+        'ลบตำแหน่งโครงสร้าง',
+        'ต้องการลบรหัสตำแหน่ง "' + id + '" ออกจาก Sheet Structor ใช่หรือไม่?',
+        async function() {
+          closeModal('structorModal');
+          const res = await callGasApi('deleteStructor', { id: id, cascadeDelete: true }, 'กำลังลบตำแหน่ง...', 'กำลังอัปเดต Sheet Structor');
+          if (res && res.data) applyDataBundle(res.data, false);
+          showToast('ลบตำแหน่งเรียบร้อยแล้ว');
+        }
+      );
+    }
+
+    // --- 2.3 ตารางบุคคล Person ---
+    function renderManagePersons() {
+      const q = String(document.getElementById('personSearchInput').value || '').trim().toLowerCase();
+      const filtered = STATE.persons.filter(function(p) {
+        if (!q) return true;
+        const hay = [p.id, p.prefix, p.firstName, p.chaya, p.nickname, p.pansa, p.originTemple, p.phone].join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      document.getElementById('personCountLabel').textContent =
+        'แสดง ' + filtered.length + ' รูป/ท่าน (จากทั้งหมด ' + STATE.persons.length + ' รูป/ท่าน)';
+
+      const tbody = document.getElementById('managePersonsTbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-sm text-[#7C533E]">ไม่พบข้อมูลบุคคลที่ค้นหา กดปุ่ม "+ เพิ่มบุคคล" ท้ายตารางเพื่อเพิ่มรายการใหม่</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function(p) {
+        return (
+          '<tr>' +
+            '<td class="py-3 px-4">' +
+              '<div class="flex items-center gap-2.5">' +
+                renderMonkAvatarHtml(p, 'w-11 h-11') +
+                '<div>' +
+                  '<p class="text-xs font-semibold text-pastel-900">' + escapeHtml(p.prefix || 'พระ') + '</p>' +
+                  '<p class="text-[11px] font-mono text-[#7C533E]">' + escapeHtml(p.id) + '</p>' +
+                '</div>' +
+              '</div>' +
+            '</td>' +
+            '<td class="py-3 px-4 font-semibold text-pastel-900 whitespace-nowrap">' + escapeHtml(p.firstName || '-') + '</td>' +
+            '<td class="py-3 px-4 text-[#5A3826] whitespace-nowrap">' + escapeHtml(p.chaya || '-') + '</td>' +
+            '<td class="py-3 px-4 text-center whitespace-nowrap">' +
+              (p.pansa !== '' ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-pastel-200 text-pastel-800 text-xs font-semibold">' + escapeHtml(p.pansa) + '</span>' : '<span class="text-xs text-gray-400">-</span>') +
+            '</td>' +
+            '<td class="py-3 px-4 whitespace-nowrap">' + escapeHtml(p.nickname || '-') + '</td>' +
+            '<td class="py-3 px-4 text-center whitespace-nowrap">' +
+              '<button type="button" onclick="openPersonModal(\'' + escapeJsStr(p.id) + '\')" class="btn-pastel-soft cursor-pointer px-3.5 py-1.5 text-xs">แก้ไข</button>' +
+            '</td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    function openPersonModal(editId) {
+      STATE.pendingModalPhoto = null;
+      document.getElementById('personForm').reset();
+
+      const found = editId ? STATE.persons.find(function(p) { return p.id === editId; }) : null;
+      document.getElementById('personModalTitle').textContent = found ? 'แก้ไขข้อมูลบุคคล (Person)' : 'เพิ่มข้อมูลบุคคลใหม่';
+      document.getElementById('personIdInput').value = found ? found.id : '';
+      document.getElementById('personPrefixInput').value = found ? (found.prefix || 'พระ') : 'พระ';
+      document.getElementById('personFirstNameInput').value = found ? (found.firstName || '') : '';
+      document.getElementById('personChayaInput').value = found ? (found.chaya || '') : '';
+      document.getElementById('personNicknameInput').value = found ? (found.nickname || '') : '';
+      document.getElementById('personPansaInput').value = found ? (found.pansa || '') : '';
+      document.getElementById('personBirthDateInput').value = found ? (found.birthDate || '') : '';
+      document.getElementById('personOriginInput').value = found ? (found.originTemple || '') : '';
+      document.getElementById('personPhoneInput').value = found ? (found.phone || '') : '';
+      document.getElementById('personPhotoUrlInput').value = found ? (found.photoRaw || found.photoUrl || '') : '';
+
+      document.getElementById('deletePersonBtn').classList.toggle('hidden', !found);
+      updatePersonModalPhotoPreview(found);
+      openModal('personModal');
+    }
+
+    function updatePersonModalPhotoPreview(personObj) {
+      const box = document.getElementById('personModalAvatarBox');
+      if (STATE.pendingModalPhoto && STATE.pendingModalPhoto.dataUrl) {
+        box.innerHTML = '<img src="' + escapeAttr(STATE.pendingModalPhoto.dataUrl) + '" alt="ตัวอย่างรูปใหม่" class="w-full h-full object-cover" />';
+        return;
+      }
+      const rawInput = document.getElementById('personPhotoUrlInput').value.trim();
+      const tempPerson = personObj || {
+        firstName: document.getElementById('personFirstNameInput').value || 'VF',
+        photoRaw: rawInput,
+        photoUrl: rawInput
+      };
+      box.innerHTML = renderMonkAvatarHtml(tempPerson, 'w-full h-full');
+    }
+
+    async function handlePhotoFileChange(event, targetMode) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageToBase64(file, FRONTEND_APP_SET.PHOTO_MAX_DIMENSION, FRONTEND_APP_SET.PHOTO_QUALITY);
+        if (targetMode === 'modal') {
+          STATE.pendingModalPhoto = compressed;
+          updatePersonModalPhotoPreview();
+        } else {
+          STATE.pendingInlinePhoto = compressed;
+        }
+        showToast('เตรียมรูปภาพพร้อมอัปโหลดแล้ว');
+      } catch (err) {
+        showToast('ไม่สามารถอ่านไฟล์รูปภาพได้', 'error');
+      }
+    }
+
+    function compressImageToBase64(file, maxDim, quality) {
+      return new Promise(function(resolve, reject) {
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            const mimeType = 'image/jpeg';
+            const dataUrl = canvas.toDataURL(mimeType, quality);
+            const base64 = dataUrl.split(',')[1];
+            resolve({ dataUrl: dataUrl, base64: base64, mimeType: mimeType });
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitPersonForm(e) {
+      e.preventDefault();
+      const payload = {
+        id: document.getElementById('personIdInput').value.trim(),
+        prefix: document.getElementById('personPrefixInput').value.trim() || 'พระ',
+        firstName: document.getElementById('personFirstNameInput').value.trim(),
+        chaya: document.getElementById('personChayaInput').value.trim(),
+        nickname: document.getElementById('personNicknameInput').value.trim(),
+        pansa: document.getElementById('personPansaInput').value.trim(),
+        birthDate: document.getElementById('personBirthDateInput').value.trim(),
+        originTemple: document.getElementById('personOriginInput').value.trim(),
+        phone: document.getElementById('personPhoneInput').value.trim(),
+        photoRaw: document.getElementById('personPhotoUrlInput').value.trim()
+      };
+
+      if (STATE.pendingModalPhoto) {
+        payload.photoBase64 = STATE.pendingModalPhoto.base64;
+        payload.photoMimeType = STATE.pendingModalPhoto.mimeType;
+      }
+
+      try {
+        const res = await callGasApi(
+          'savePerson',
+          payload,
+          STATE.pendingModalPhoto ? 'กำลังอัปโหลดรูปภาพและบันทึกข้อมูล...' : 'กำลังบันทึกข้อมูลบุคคล...',
+          'กำลังบันทึกข้อมูลลง Sheet Person และโฟลเดอร์ Google Drive'
+        );
+        closeModal('personModal');
+        if (res && res.data) applyDataBundle(res.data, false);
+        showToast(res.message || 'บันทึกข้อมูลบุคคลสำเร็จ');
+      } catch (err) {}
+    }
+
+    function confirmDeletePerson() {
+      const id = document.getElementById('personIdInput').value;
+      const name = document.getElementById('personFirstNameInput').value;
+      openConfirmModal(
+        'ลบประวัติบุคคล',
+        'ยืนยันการลบ "' + name + '" (' + id + ') ออกจาก Sheet Person ใช่หรือไม่?',
+        async function() {
+          closeModal('personModal');
+          const res = await callGasApi('deletePerson', { id: id }, 'กำลังลบข้อมูลบุคคล...', 'กำลังอัปเดตฐานข้อมูล');
+          if (res && res.data) applyDataBundle(res.data, false);
+          showToast('ลบข้อมูลบุคคลเรียบร้อยแล้ว');
+        }
+      );
+    }
+
+    // ==========================================================================
+    // TAB 3: SUMMARY & PARTICIPATION FREQUENCY
+    // ==========================================================================
+    function onChangeSummaryYear(yearVal) {
+      STATE.selectedSummaryYear = yearVal;
+      renderSummaryTab();
+    }
+
+    function renderSummaryTab() {
+      const year = STATE.selectedSummaryYear;
+      const assignedAll = getAssignedRowsForYear(year);
+      const depts = getOrderedDepartments();
+      const totalQuota = STATE.structor.length || 1;
+      const totalPercent = Math.min(100, Math.round((assignedAll.length / totalQuota) * 100));
+
+      const grid = document.getElementById('summaryCardsGrid');
+      let html = (
+        '<div onclick="openDeptDrilldownModal(\'ALL\')" class="cursor-pointer sm:col-span-2 p-5 rounded-3xl bg-gradient-to-br from-pastel-400 via-pastel-500 to-pastel-600 text-white shadow-pop transition-transform hover:-translate-y-0.5 flex flex-col justify-between">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div>' +
+              '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20">ยอดรวมทั้งโครงการ • ' + escapeHtml(year) + '</span>' +
+              '<h3 class="text-3xl sm:text-4xl font-bold mt-2">' + assignedAll.length + ' <span class="text-lg font-normal text-white/85">/ ' + STATE.structor.length + ' ตำแหน่ง</span></h3>' +
+            '</div>' +
+            '<span class="px-3 py-1 rounded-full bg-white/20 text-xs font-semibold">คลิกดูรายชื่อ</span>' +
+          '</div>' +
+          '<div class="mt-5 space-y-1.5">' +
+            '<div class="flex justify-between text-xs text-white/90"><span>ความคืบหน้าการจัดทีม</span><span>' + totalPercent + '%</span></div>' +
+            '<div class="w-full h-2.5 rounded-full bg-white/25 overflow-hidden">' +
+              '<div class="h-full rounded-full bg-white" style="width:' + totalPercent + '%"></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+
+      depts.forEach(function(dept) {
+        const deptAssigned = assignedAll.filter(function(a) { return a.structor.department === dept; });
+        const quota = STATE.structor.filter(function(s) { return s.department === dept; }).length;
+        const pct = quota > 0 ? Math.min(100, Math.round((deptAssigned.length / quota) * 100)) : 0;
+        const theme = getDeptTheme(dept);
+
+        html += (
+          '<div onclick="openDeptDrilldownModal(\'' + escapeJsStr(dept) + '\')" class="bento-card bento-card-hover cursor-pointer p-5 flex flex-col justify-between">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="px-3 py-0.5 rounded-full text-xs font-semibold border ' + theme.bg + ' ' + theme.text + ' ' + theme.border + '">' + escapeHtml(dept) + '</span>' +
+              '<span class="text-xs font-semibold text-pastel-700">ดูรายละเอียด →</span>' +
+            '</div>' +
+            '<div class="my-3 flex items-baseline gap-1.5">' +
+              '<span class="font-display text-3xl font-bold text-pastel-900">' + deptAssigned.length + '</span>' +
+              '<span class="text-xs text-[#7C533E]">/ ' + quota + ' ตำแหน่ง (' + pct + '%)</span>' +
+            '</div>' +
+            '<div class="w-full h-2 rounded-full bg-pastel-100 overflow-hidden">' +
+              '<div class="h-full rounded-full ' + theme.bar + '" style="width:' + pct + '%"></div>' +
+            '</div>' +
+          '</div>'
+        );
+      });
+
+      grid.innerHTML = html;
+    }
+
+    function openDeptDrilldownModal(deptName) {
+      const year = STATE.selectedSummaryYear;
+      const allAssigned = getAssignedRowsForYear(year);
+      const list = deptName === 'ALL'
+        ? allAssigned
+        : allAssigned.filter(function(a) { return a.structor.department === deptName; });
+
+      document.getElementById('drilldownTitle').textContent =
+        deptName === 'ALL' ? ('รายชื่อทีมงานทั้งหมด (' + year + ')') : ('รายชื่อฝ่าย ' + deptName + ' (' + year + ')');
+      document.getElementById('drilldownSubtitle').textContent =
+        'จำนวนผู้บรรจุ ' + list.length + ' รูป/ท่าน คลิกที่แถวเพื่อดู/แก้ไขรายละเอียด';
+
+      const body = document.getElementById('drilldownBody');
+      if (list.length === 0) {
+        body.innerHTML = '<p class="text-center py-8 text-sm text-[#7C533E]">ยังไม่มีผู้บรรจุในฝ่ายนี้สำหรับ ' + escapeHtml(year) + '</p>';
+      } else {
+        body.innerHTML = (
+          '<div class="divide-y divide-pastel-100">' +
+            list.map(function(item) {
+              const p = item.person;
+              return (
+                '<div onclick="closeModal(\'drilldownModal\'); openTeamworkDetailModal(\'' + escapeJsStr(item.teamwork.id) + '\')" class="cursor-pointer py-3 px-2 hover:bg-pastel-50 rounded-2xl flex items-center justify-between gap-3 transition-colors">' +
+                  '<div class="flex items-center gap-3 min-w-0">' +
+                    renderMonkAvatarHtml(p, 'w-12 h-12') +
+                    '<div class="min-w-0">' +
+                      '<p class="font-bold text-pastel-900 truncate">' + escapeHtml((p.prefix || 'พระ') + ' ' + p.firstName + ' ' + (p.chaya || '')) + '</p>' +
+                      '<p class="text-xs text-[#7C533E]">' + escapeHtml(item.structor.id + ' • ' + item.structor.department + ' — ' + item.structor.position) + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="text-right shrink-0">' +
+                    '<span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-800 text-xs font-semibold">' + escapeHtml(p.nickname || 'ดูข้อมูล') + '</span>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('') +
+          '</div>'
+        );
+      }
+      openModal('drilldownModal');
+    }
+
+    function renderFrequencyTable() {
+      const mode = document.getElementById('freqFilterMode').value || 'JOINED';
+      const q = String(document.getElementById('freqSearchInput').value || '').trim().toLowerCase();
+
+      // คำนวณความถี่ของแต่ละ Person ว่าเข้าร่วมกิจกรรมกี่ครั้งและปีใดบ้าง
+      const statsByPersonId = {};
+      STATE.persons.forEach(function(p) {
+        statsByPersonId[p.id] = {
+          person: p,
+          records: [],
+          distinctYears: []
+        };
+      });
+
+      STATE.teamwork.forEach(function(tw) {
+        if (!tw.personId && !tw.firstName) return;
+        let key = tw.personId;
+        if (!key || !statsByPersonId[key]) {
+          const matched = findPersonForAssignment(tw);
+          key = (matched && matched.id) ? matched.id : ('TEMP_' + tw.firstName + '_' + tw.chaya);
+          if (!statsByPersonId[key]) {
+            statsByPersonId[key] = { person: matched, records: [], distinctYears: [] };
+          }
+        }
+        statsByPersonId[key].records.push(tw);
+        if (tw.yearName && statsByPersonId[key].distinctYears.indexOf(tw.yearName) === -1) {
+          statsByPersonId[key].distinctYears.push(tw.yearName);
+        }
+      });
+
+      let rows = Object.keys(statsByPersonId).map(function(k) {
+        const entry = statsByPersonId[k];
+        return {
+          key: k,
+          person: entry.person,
+          totalCount: entry.records.length,
+          distinctYearCount: entry.distinctYears.length,
+          years: entry.distinctYears,
+          records: entry.records
+        };
+      });
+
+      rows = rows.filter(function(r) {
+        if (mode === 'JOINED' && r.totalCount === 0) return false;
+        if (!q) return true;
+        const p = r.person;
+        const hay = [p.id, p.prefix, p.firstName, p.chaya, p.nickname, r.years.join(' ')].join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      rows.sort(function(a, b) {
+        if (b.totalCount !== a.totalCount) return b.totalCount - a.totalCount;
+        return String(a.person.firstName || '').localeCompare(String(b.person.firstName || ''), 'th');
+      });
+
+      const tbody = document.getElementById('frequencyTbody');
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-10 text-center text-sm text-[#7C533E]">ยังไม่มีสถิติการเข้าร่วมตามเงื่อนไขที่เลือก</td></tr>';
+        return;
+      }
+
+      window.__FREQ_CACHE = {};
+      tbody.innerHTML = rows.map(function(r, idx) {
+        window.__FREQ_CACHE[r.key] = r;
+        const p = r.person;
+        const yearBadges = r.years.length > 0
+          ? r.years.map(function(yr) {
+              return '<span class="inline-block px-2.5 py-0.5 rounded-full text-xs bg-pastel-100 text-pastel-900 border border-pastel-200 mr-1 mb-1">' + escapeHtml(yr) + '</span>';
+            }).join('')
+          : '<span class="text-xs text-gray-400">ยังไม่เคยบรรจุ</span>';
+
+        return (
+          '<tr onclick="openPersonHistoryModal(\'' + escapeJsStr(r.key) + '\')" class="cursor-pointer">' +
+            '<td class="py-3.5 px-4 text-center font-display font-bold text-pastel-800">' + (idx + 1) + '</td>' +
+            '<td class="py-3.5 px-4">' + renderMonkAvatarHtml(p, 'w-11 h-11') + '</td>' +
+            '<td class="py-3.5 px-4 whitespace-nowrap">' +
+              '<p class="font-semibold text-pastel-900">' + escapeHtml((p.prefix || 'พระ') + ' ' + (p.firstName || '-')) + '</p>' +
+              '<p class="text-xs text-[#7C533E]">' + escapeHtml(p.chaya || '-') + '</p>' +
+            '</td>' +
+            '<td class="py-3.5 px-4 whitespace-nowrap">' + escapeHtml(p.nickname || '-') + '</td>' +
+            '<td class="py-3.5 px-4 text-center whitespace-nowrap">' + escapeHtml(p.pansa || '-') + '</td>' +
+            '<td class="py-3.5 px-4 text-center whitespace-nowrap">' +
+              '<span class="px-3.5 py-1 rounded-full text-xs font-bold ' + (r.totalCount > 0 ? 'bg-gradient-to-r from-pastel-400 to-pastel-600 text-white shadow-sm' : 'bg-gray-100 text-gray-500') + '">' +
+                r.totalCount + ' ครั้ง' +
+              '</span>' +
+            '</td>' +
+            '<td class="py-3.5 px-4">' + yearBadges + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    function openPersonHistoryModal(cacheKey) {
+      const entry = window.__FREQ_CACHE && window.__FREQ_CACHE[cacheKey];
+      if (!entry) return;
+      const p = entry.person;
+      document.getElementById('drilldownTitle').textContent =
+        'ประวัติการร่วมกิจกรรม: ' + (p.prefix || 'พระ') + ' ' + (p.firstName || '') + ' ' + (p.chaya || '');
+      document.getElementById('drilldownSubtitle').textContent =
+        'เข้าร่วมทั้งหมด ' + entry.totalCount + ' ครั้ง (' + entry.distinctYearCount + ' ปี)';
+
+      const body = document.getElementById('drilldownBody');
+      if (entry.records.length === 0) {
+        body.innerHTML = '<p class="text-center py-6 text-sm text-[#7C533E]">ยังไม่มีประวัติการจัดทีมสำหรับบุคคลนี้</p>';
+      } else {
+        body.innerHTML = (
+          '<div class="space-y-2.5">' +
+            entry.records.map(function(tw) {
+              const st = getStructorById(tw.structorId) || { id: tw.structorId, department: '-', position: '-' };
+              const theme = getDeptTheme(st.department);
+              return (
+                '<div class="p-3.5 rounded-2xl bg-pastel-50/70 border border-pastel-200 flex flex-wrap items-center justify-between gap-2">' +
+                  '<div class="space-y-0.5">' +
+                    '<p class="font-bold text-pastel-900">' + escapeHtml(tw.yearName) + '</p>' +
+                    '<p class="text-xs text-[#7C533E]">รหัส ' + escapeHtml(st.id) + ' • ตำแหน่ง ' + escapeHtml(st.position) + (tw.note ? ' (' + escapeHtml(tw.note) + ')' : '') + '</p>' +
+                  '</div>' +
+                  '<span class="px-3 py-1 rounded-full text-xs font-semibold border ' + theme.bg + ' ' + theme.text + ' ' + theme.border + '">' + escapeHtml(st.department) + '</span>' +
+                '</div>'
+              );
+            }).join('') +
+          '</div>'
+        );
+      }
+      openModal('drilldownModal');
+    }
+
+    // ==========================================================================
+    // API SETUP & INIT SHEETS MODAL
+    // ==========================================================================
+    function openApiSetupModal() {
+      document.getElementById('runtimeApiUrlInput').value = getEffectiveApiUrl();
+      openModal('apiSetupModal');
+    }
+
+    async function saveRuntimeApiUrl() {
+      const val = document.getElementById('runtimeApiUrlInput').value.trim();
+      if (!val) {
+        showToast('กรุณาวาง URL ของ Google Apps Script Web App (/exec)', 'error');
+        return;
+      }
+      localStorage.setItem(FRONTEND_APP_SET.STORAGE_API_OVERRIDE_KEY, val);
+      closeModal('apiSetupModal');
+      document.getElementById('unconfiguredBanner').classList.add('hidden');
+      await refreshAllData();
+      showToast('เชื่อมต่อ Google Apps Script API เรียบร้อยแล้ว');
+    }
+
+    function clearRuntimeApiUrl() {
+      localStorage.removeItem(FRONTEND_APP_SET.STORAGE_API_OVERRIDE_KEY);
+      document.getElementById('runtimeApiUrlInput').value = '';
+      closeModal('apiSetupModal');
+      bootstrapApp();
+      showToast('รีเซ็ตการตั้งค่า URL แล้ว');
+    }
+
+    async function triggerInitDatabase() {
+      try {
+        const res = await callGasApi('initDatabase', {}, 'กำลังสร้างและตรวจสอบ Sheet...', 'ระบบกำลังเตรียม Sheet Person, Structor, Years และ Teamwork');
+        closeModal('apiSetupModal');
+        if (res && res.data) applyDataBundle(res.data, false);
+        showToast(res.message || 'เตรียม Sheet ทั้งหมดเรียบร้อยแล้ว');
+      } catch (err) {}
+    }
+
+    // ==========================================================================
+    // DEMO MODE MUTATION HANDLER (ทำงานเฉพาะเมื่อ APP_CONFIG_API_URL === 'XXXX')
+    // ==========================================================================
+    function handleDemoMutation(action, payload) {
+      if (action === 'initDatabase') {
+        return { status: 'success', message: '(โหมดตัวอย่าง) เตรียมโครงสร้างตารางครบถ้วน', data: buildCurrentDemoBundle() };
+      }
+      if (action === 'saveYear') {
+        if (!payload.yearName) throw new Error('กรุณาระบุชื่อปี');
+        const idx = STATE.years.findIndex(function(y) {
+          return (payload.id && y.id === payload.id) || (payload.oldYearName && y.yearName === payload.oldYearName);
+        });
+        if (idx >= 0) {
+          const oldName = STATE.years[idx].yearName;
+          STATE.years[idx].yearName = payload.yearName;
+          STATE.years[idx].note = payload.note || '';
+          STATE.teamwork.forEach(function(tw) { if (tw.yearName === oldName) tw.yearName = payload.yearName; });
+        } else {
+          STATE.years.push({ id: 'YR-' + Date.now(), yearName: payload.yearName, note: payload.note || '' });
+        }
+        return { status: 'success', savedYear: payload.yearName, message: 'บันทึกปีที่เดินแล้ว (โหมดตัวอย่าง)', data: buildCurrentDemoBundle() };
+      }
+      if (action === 'deleteYear') {
+        STATE.years = STATE.years.filter(function(y) { return y.yearName !== payload.yearName; });
+        STATE.teamwork = STATE.teamwork.filter(function(t) { return t.yearName !== payload.yearName; });
+        return { status: 'success', message: 'ลบปีเรียบร้อยแล้ว', data: buildCurrentDemoBundle() };
+      }
+      if (action === 'saveStructor') {
+        const orig = payload.originalId;
+        if (orig) {
+          const s = STATE.structor.find(function(x) { return x.id === orig; });
+          if (s) { s.id = payload.id; s.department = payload.department; s.position = payload.position; }
+        } else {
+          STATE.structor.push({ id: payload.id, department: payload.department, position: payload.position });
+        }
+        return { status: 'success', message: 'บันทึกตำแหน่งแล้ว (โหมดตัวอย่าง)', data: buildCurrentDemoBundle() };
+      }
+      if (action === 'deleteStructor') {
+        STATE.structor = STATE.structor.filter(function(x) { return x.id !== payload.id; });
+        STATE.teamwork = STATE.teamwork.filter(function(t) { return t.structorId !== payload.id; });
+        return { status: 'success', message: 'ลบตำแหน่งแล้ว', data: buildCurrentDemoBundle() };
+      }
+      if (action === 'savePerson') {
+        const photoData = payload.photoBase64 ? ('data:' + (payload.photoMimeType || 'image/jpeg') + ';base64,' + payload.photoBase64) : (payload.photoRaw || '');
+        if (payload.id) {
+          const p = STATE.persons.find(function(x) { return x.id === payload.id; });
+          if (p) {
+            Object.assign(p, payload);
+            if (photoData) { p.photoUrl = photoData; p.photoRaw = photoData; }
+          }
+        } else {
+          const newId = 'PS-' + ('00' + (STATE.persons.length + 1)).slice(-3);
+          STATE.persons.push(Object.assign({}, payload, { id: newId, photoUrl: photoData, photoRaw: photoData }));
+        }
+        return { status: 'success', message: 'บันทึกข้อมูลบุคคลแล้ว (โหมดตัวอย่าง)', data: buildCurrentDemoBundle() };
+      }
+      if (action === 'deletePerson') {
+        STATE.persons = STATE.persons.filter(function(p) { return p.id !== payload.id; });
+        STATE.teamwork = STATE.teamwork.filter(function(t) { return t.personId !== payload.id; });
+        return { status: 'success', message: 'ลบข้อมูลบุคคลแล้ว', data: buildCurrentDemoBundle() };
+      }
+      if (action === 'saveTeamwork') {
+        let pId = payload.personId;
+        if (payload.newPerson) {
+          pId = 'PS-' + ('00' + (STATE.persons.length + 1)).slice(-3);
+          const inlineUrl = payload.newPerson.photoBase64 ? ('data:image/jpeg;base64,' + payload.newPerson.photoBase64) : '';
+          STATE.persons.push(Object.assign({}, payload.newPerson, { id: pId, photoUrl: inlineUrl, photoRaw: inlineUrl }));
+        }
+        const pObj = STATE.persons.find(function(x) { return x.id === pId; }) || { firstName: '', chaya: '' };
+        if (payload.id) {
+          const tw = STATE.teamwork.find(function(t) { return t.id === payload.id; });
+          if (tw) {
+            tw.yearName = payload.yearName;
+            tw.structorId = payload.structorId;
+            tw.personId = pId;
+            tw.firstName = pObj.firstName;
+            tw.chaya = pObj.chaya;
+            tw.note = payload.note || '';
+          }
+        } else {
+          STATE.teamwork.push({
+            id: 'ASG-' + Date.now(),
+            yearName: payload.yearName,
+            structorId: payload.structorId,
+            personId: pId,
+            firstName: pObj.firstName,
+            chaya: pObj.chaya,
+            note: payload.note || ''
+          });
+        }
+        return { status: 'success', message: 'บันทึกการจัดทีมงานแล้ว (โหมดตัวอย่าง)', data: buildCurrentDemoBundle() };
+      }
+      if (action === 'deleteTeamwork') {
+        STATE.teamwork = STATE.teamwork.filter(function(t) { return t.id !== payload.id; });
+        return { status: 'success', message: 'นำออกจากทีมแล้ว', data: buildCurrentDemoBundle() };
+      }
+      return { status: 'success', data: buildCurrentDemoBundle() };
+    }
+
+    function buildCurrentDemoBundle() {
+      const sortedYears = STATE.years.slice().sort(compareYearsAsc);
+      return {
+        latestYear: sortedYears.length ? sortedYears[sortedYears.length - 1].yearName : FRONTEND_APP_SET.DEFAULT_YEAR_FALLBACK,
+        years: STATE.years,
+        structor: STATE.structor,
+        persons: STATE.persons,
+        teamwork: STATE.teamwork
+      };
+    }
+
+    // ==========================================================================
+    // MODAL, CONFIRMATION & TOAST UTILITIES
+    // ==========================================================================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      const btn = document.getElementById('confirmModalAcceptBtn');
+      btn.onclick = function() {
+        closeModal('confirmModal');
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+      openModal('confirmModal');
+    }
+
+    function showToast(message, type) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const isErr = type === 'error';
+      toast.className = 'pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-sm font-medium flex items-center gap-2.5 transition-all ' +
+        (isErr ? 'bg-red-50 border-red-200 text-red-800' : 'bg-white border-pastel-300 text-pastel-900');
+
+      toast.innerHTML = (
+        '<span class="w-2.5 h-2.5 rounded-full shrink-0 ' + (isErr ? 'bg-red-500' : 'bg-pastel-500') + '"></span>' +
+        '<span>' + escapeHtml(message) + '</span>'
+      );
+      container.appendChild(toast);
+      setTimeout(function() {
+        toast.style.opacity = '0';
+        setTimeout(function() { toast.remove(); }, 250);
+      }, 3400);
+    }
+
+    function compareCodeAsc(a, b) {
+      const strA = String(a || '');
+      const strB = String(b || '');
+      const numA = strA.match(/(\d+)/);
+      const numB = strB.match(/(\d+)/);
+      const prefA = strA.replace(/\d+/g, '');
+      const prefB = strB.replace(/\d+/g, '');
+      if (prefA === prefB && numA && numB) {
+        return parseInt(numA[1], 10) - parseInt(numB[1], 10);
+      }
+      return strA.localeCompare(strB, 'th');
+    }
+
+    function compareYearsAsc(a, b) {
+      const nameA = String((a && a.yearName) || '');
+      const nameB = String((b && b.yearName) || '');
+      const numsA = nameA.match(/\d+/g);
+      const numsB = nameB.match(/\d+/g);
+      if (numsA && numsB) {
+        const lastA = parseInt(numsA[numsA.length - 1], 10);
+        const lastB = parseInt(numsB[numsB.length - 1], 10);
+        if (lastA !== lastB) return lastA - lastB;
+      }
+      return nameA.localeCompare(nameB, 'th');
+    }
+
+    function escapeHtml(str) {
+      return String(str === undefined || str === null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    function escapeJsStr(str) {
+      return String(str === undefined || str === null ? '' : str)
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '&quot;')
+        .replace(/\n/g, ' ');
+    }
+  </script>
+</body>
+</html>
