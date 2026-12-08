@@ -565,8 +565,8 @@
             <h3 class="text-lg sm:text-xl font-bold text-pastel-900">ทะเบียนข้อมูลบุคคล (Person)</h3>
             <p class="text-xs sm:text-sm text-[#7C533E]">ข้อมูลพระและทีมงานพร้อมภาพถ่าย เชื่อมต่อโฟลเดอร์ Google Drive</p>
           </div>
-          <div class="relative w-full sm:w-72">
-            <input type="text" id="personSearchInput" oninput="renderManagePersons()" placeholder="ค้นหา ชื่อ, ฉายา, ชื่อเล่น, พรรษา, สังกัด..." class="input-pastel pl-9 py-2 text-sm" />
+          <div class="relative w-full sm:w-80">
+            <input type="text" id="personSearchInput" oninput="renderManagePersons()" placeholder="ค้นหา ชื่อ, ฉายา, บ้านเกิด, อาชีพเดิม, ความตั้งใจบวช..." class="input-pastel pl-9 py-2 text-sm" />
             <svg class="w-4 h-4 text-pastel-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           </div>
         </div>
@@ -580,6 +580,10 @@
                 <th class="py-3.5 px-4">ฉายา</th>
                 <th class="py-3.5 px-4 text-center">พรรษา</th>
                 <th class="py-3.5 px-4">ชื่อเล่น</th>
+                <th class="py-3.5 px-4">อาชีพเดิม</th>
+                <th class="py-3.5 px-4">บ้านเกิด</th>
+                <th class="py-3.5 px-4">ความตั้งใจบวช</th>
+                <th class="py-3.5 px-4">หมายเหตุ</th>
                 <th class="py-3.5 px-4 text-center">แก้ไข</th>
               </tr>
             </thead>
@@ -780,14 +784,54 @@
               <input type="date" id="inlineBirthDate" class="input-pastel text-sm" />
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-semibold text-[#7C533E] mb-1">สังกัดเดิม</label>
               <input type="text" id="inlineOriginTemple" placeholder="วัด/ศูนย์สาขาเดิม" class="input-pastel text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#7C533E] mb-1">อัปโหลดภาพถ่าย</label>
-              <input type="file" id="inlinePhotoInput" accept="image/*" onchange="handlePhotoFileChange(event, 'inline')" class="block w-full text-xs text-[#7C533E] file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-pastel-200 file:text-pastel-900 hover:file:bg-pastel-300 cursor-pointer" />
+              <label class="block text-xs font-semibold text-[#7C533E] mb-1">อาชีพเดิม</label>
+              <input type="text" id="inlineOccupation" placeholder="อาชีพก่อนบวช" class="input-pastel text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#7C533E] mb-1">บ้านเกิด</label>
+              <input type="text" id="inlineHometown" placeholder="จังหวัด / ภูมิลำเนา" class="input-pastel text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#7C533E] mb-1">ความตั้งใจบวช</label>
+              <input type="text" id="inlineOrdinationIntent" list="ordinationIntentSuggestions" placeholder="เช่น ตลอดชีวิต / ระยะยาว / ตามโครงการ" class="input-pastel text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#7C533E] mb-1">หมายเหตุ (ข้อมูลบุคคล)</label>
+              <input type="text" id="inlinePersonNote" placeholder="ข้อมูลเพิ่มเติมเกี่ยวกับบุคคล" class="input-pastel text-sm" />
+            </div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/90 border border-pastel-200 flex flex-col sm:flex-row items-center gap-3.5">
+            <div id="inlineModalAvatarBox" class="w-16 h-16 rounded-2xl overflow-hidden bg-pastel-100 border border-pastel-200 flex items-center justify-center shrink-0 shadow-sm">
+              <span class="font-display font-bold text-pastel-700 text-sm">VF</span>
+            </div>
+            <div class="flex-1 w-full space-y-2 text-center sm:text-left">
+              <div class="flex items-center justify-center sm:justify-start gap-2">
+                <label class="block text-xs font-semibold text-[#7C533E]">ภาพถ่ายบุคคลใหม่</label>
+                <span id="inlinePhotoStatusBadge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">พร้อมอัปโหลด</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <button type="button" onclick="openCameraCapture('inline')" class="btn-pastel-primary cursor-pointer px-3.5 py-1.5 text-xs inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <span>เปิดกล้องถ่ายภาพ</span>
+                </button>
+                <button type="button" onclick="triggerPhotoFilePicker('inline')" class="btn-pastel-soft cursor-pointer px-3.5 py-1.5 text-xs inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  <span>เลือกไฟล์รูปภาพ</span>
+                </button>
+                <button type="button" id="inlineClearPhotoBtn" onclick="clearSelectedPhoto('inline')" class="hidden cursor-pointer px-3 py-1.5 rounded-full text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 transition-colors">
+                  ล้างรูป
+                </button>
+              </div>
+              <input type="file" id="inlinePhotoInput" accept="image/*" onchange="handlePhotoFileChange(event, 'inline')" class="hidden" />
+              <input type="file" id="inlineNativeCameraInput" accept="image/*" capture="environment" onchange="handlePhotoFileChange(event, 'inline')" class="hidden" />
             </div>
           </div>
         </div>
@@ -839,14 +883,31 @@
       <form id="personForm" onsubmit="submitPersonForm(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
         <input type="hidden" id="personIdInput" />
 
-        <!-- รูปภาพตัวอย่าง + อัปโหลด -->
+        <!-- รูปภาพตัวอย่าง + เปิดกล้องถ่ายภาพ / เลือกไฟล์รูปภาพ -->
         <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-pastel-50 border border-pastel-200">
           <div id="personModalAvatarBox" class="w-24 h-24 rounded-2xl overflow-hidden bg-pastel-100 border-2 border-white shadow-md shrink-0 flex items-center justify-center">
           </div>
-          <div class="flex-1 space-y-2 w-full">
-            <label class="block text-xs font-semibold text-[#7C533E]">ภาพถ่ายทีมงาน (อัปโหลดใหม่ หรือวางลิงก์รูปภาพ)</label>
-            <input type="file" id="personPhotoFile" accept="image/*" onchange="handlePhotoFileChange(event, 'modal')" class="block w-full text-xs text-[#7C533E] file:mr-3 file:py-1.5 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-pastel-200 file:text-pastel-900 hover:file:bg-pastel-300 cursor-pointer" />
-            <input type="text" id="personPhotoUrlInput" placeholder="ลิงก์รูปภาพ Google Drive (ถ้ามีอยู่แล้ว)" oninput="updatePersonModalPhotoPreview()" class="input-pastel text-xs py-1.5" />
+          <div class="flex-1 space-y-2.5 w-full text-center sm:text-left">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <label class="block text-xs font-semibold text-[#7C533E]">ภาพถ่ายทีมงาน (ถ่ายภาพจากกล้อง หรือเลือกไฟล์)</label>
+              <span id="modalPhotoStatusBadge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">เตรียมรูปใหม่แล้ว</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <button type="button" onclick="openCameraCapture('modal')" class="btn-pastel-primary cursor-pointer px-4 py-1.5 text-xs sm:text-sm inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>เปิดกล้องถ่ายภาพ</span>
+              </button>
+              <button type="button" onclick="triggerPhotoFilePicker('modal')" class="btn-pastel-soft cursor-pointer px-4 py-1.5 text-xs sm:text-sm inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span>เลือกไฟล์รูปภาพ</span>
+              </button>
+              <button type="button" id="modalClearPhotoBtn" onclick="clearSelectedPhoto('modal')" class="hidden cursor-pointer px-3 py-1.5 rounded-full text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 transition-colors">
+                ล้างรูป
+              </button>
+            </div>
+            <input type="file" id="personPhotoFile" accept="image/*" onchange="handlePhotoFileChange(event, 'modal')" class="hidden" />
+            <input type="file" id="personNativeCameraInput" accept="image/*" capture="environment" onchange="handlePhotoFileChange(event, 'modal')" class="hidden" />
+            <input type="text" id="personPhotoUrlInput" placeholder="หรือวางลิงก์รูปภาพ Google Drive (ถ้ามีอยู่แล้ว)" oninput="updatePersonModalPhotoPreview()" class="input-pastel text-xs py-1.5" />
           </div>
         </div>
 
@@ -889,6 +950,33 @@
             <label class="block text-xs font-semibold text-[#7C533E] mb-1">เบอร์โทร</label>
             <input type="text" id="personPhoneInput" placeholder="08X-XXX-XXXX" class="input-pastel" />
           </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-[#7C533E] mb-1">อาชีพเดิม</label>
+            <input type="text" id="personOccupationInput" placeholder="ระบุอาชีพเดิมก่อนบวช" class="input-pastel" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#7C533E] mb-1">บ้านเกิด</label>
+            <input type="text" id="personHometownInput" placeholder="เช่น เชียงใหม่ / ขอนแก่น" class="input-pastel" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#7C533E] mb-1">ความตั้งใจบวช</label>
+            <input type="text" id="personOrdinationIntentInput" list="ordinationIntentSuggestions" placeholder="เช่น ตลอดชีวิต / ระยะยาว" class="input-pastel" />
+            <datalist id="ordinationIntentSuggestions">
+              <option value="ตลอดชีวิต"></option>
+              <option value="ระยะยาว"></option>
+              <option value="ตามโครงการ"></option>
+              <option value="1 พรรษา"></option>
+              <option value="ไม่มีกำหนด"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#7C533E] mb-1">หมายเหตุ</label>
+          <textarea id="personNoteInput" rows="2" placeholder="ระบุหมายเหตุหรือข้อมูลเพิ่มเติมเกี่ยวกับบุคคล..." class="input-pastel text-sm resize-y"></textarea>
         </div>
 
         <div class="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-pastel-200">
@@ -1058,6 +1146,65 @@
     </div>
   </div>
 
+  <!-- ========================================================================
+       MODAL 10: หน้าต่างเปิดกล้องถ่ายภาพสด (LIVE CAMERA CAPTURE MODAL)
+       ======================================================================== -->
+  <div id="cameraCaptureModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-[#3B1D0E]/60 backdrop-blur-sm p-4">
+    <div class="bg-[#FFFDFB] border-2 border-pastel-200 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-gradient-to-r from-pastel-100 to-amber-50 border-b border-pastel-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-pastel-500 text-white flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <h4 class="text-base font-bold text-pastel-900">ถ่ายภาพทีมงาน</h4>
+            <p id="cameraStatusSub" class="text-[11px] text-[#7C533E]">จัดตำแหน่งให้อยู่กึ่งกลางกรอบภาพ</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCameraModal()" class="cursor-pointer w-8 h-8 rounded-full bg-white/80 hover:bg-white text-pastel-800 flex items-center justify-center border border-pastel-200">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- กรอบแสดงภาพสดจากกล้อง / ภาพที่ถ่ายแล้ว -->
+        <div class="relative w-full aspect-square max-h-[340px] mx-auto rounded-2xl overflow-hidden bg-[#261409] border-2 border-pastel-200 flex items-center justify-center shadow-inner">
+          <video id="cameraVideoEl" autoplay playsinline muted class="w-full h-full object-cover"></video>
+          <img id="cameraCapturedImg" alt="ภาพที่ถ่าย" class="hidden w-full h-full object-cover" />
+          <!-- เส้นกรอบช่วยจัดองค์ประกอบใบหน้า -->
+          <div id="cameraGuideOverlay" class="pointer-events-none absolute inset-6 rounded-2xl border border-dashed border-white/45"></div>
+        </div>
+
+        <!-- ปุ่มควบคุมขณะเปิดกล้องสด -->
+        <div id="cameraLiveControls" class="flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="switchCameraFacingMode()" class="btn-pastel-soft cursor-pointer px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>สลับกล้อง</span>
+          </button>
+
+          <button type="button" onclick="capturePhotoFrame()" class="btn-pastel-primary cursor-pointer px-6 py-2.5 text-sm inline-flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-white animate-pulse"></span>
+            <span>กดถ่ายภาพ</span>
+          </button>
+
+          <button type="button" onclick="fallbackToNativeCamera()" title="เปิดแอปกล้องของโทรศัพท์โดยตรง" class="btn-pastel-soft cursor-pointer px-3.5 py-2 text-xs">
+            กล้องมือถือ
+          </button>
+        </div>
+
+        <!-- ปุ่มควบคุมหลังกดถ่ายภาพแล้ว (ตรวจสอบก่อนยืนยัน) -->
+        <div id="cameraReviewControls" class="hidden flex items-center justify-between gap-3">
+          <button type="button" onclick="retakeCameraPhoto()" class="btn-pastel-soft cursor-pointer flex-1 py-2.5 text-sm">
+            ถ่ายใหม่
+          </button>
+          <button type="button" onclick="confirmCapturedPhoto()" class="btn-pastel-primary cursor-pointer flex-1 py-2.5 text-sm">
+            ใช้ภาพนี้
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed top-20 right-4 z-[110] space-y-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
 
@@ -1151,9 +1298,9 @@
         { id: 'TW-045', department: 'ทีม D', position: 'ทีมงาน' }
       ],
       persons: [
-        { id: 'PS-001', prefix: 'พระมหา', firstName: 'ธนวัฒน์', chaya: 'ธมฺมโชโต', nickname: 'หลวงพี่ต้น', birthDate: '1996-04-12', originTemple: 'วัดพระธรรมกาย', phone: '081-234-5678', pansa: '8', photoRaw: '', photoUrl: '' },
-        { id: 'PS-002', prefix: 'พระ', firstName: 'กิตติพงศ์', chaya: 'ปญฺญาวโร', nickname: 'หลวงพี่กิต', birthDate: '1998-08-21', originTemple: 'ศูนย์อบรมเยาวชน', phone: '089-876-5432', pansa: '5', photoRaw: '', photoUrl: '' },
-        { id: 'PS-003', prefix: 'พระ', firstName: 'ณัฐพล', chaya: 'สุทฺธิจิตฺโต', nickname: 'หลวงพี่ณัฐ', birthDate: '2000-01-19', originTemple: 'ธุดงคสถานล้านนา', phone: '082-345-6789', pansa: '3', photoRaw: '', photoUrl: '' }
+        { id: 'PS-001', prefix: 'พระมหา', firstName: 'ธนวัฒน์', chaya: 'ธมฺมโชโต', nickname: 'หลวงพี่ต้น', birthDate: '1996-04-12', originTemple: 'วัดพระธรรมกาย', phone: '081-234-5678', pansa: '8', photoRaw: '', photoUrl: '', formerOccupation: 'วิศวกรซอฟต์แวร์', hometown: 'เชียงใหม่', ordinationIntent: 'ตลอดชีวิต', personNote: 'เชี่ยวชาญงานประสานงานระบบ' },
+        { id: 'PS-002', prefix: 'พระ', firstName: 'กิตติพงศ์', chaya: 'ปญฺญาวโร', nickname: 'หลวงพี่กิต', birthDate: '1998-08-21', originTemple: 'ศูนย์อบรมเยาวชน', phone: '089-876-5432', pansa: '5', photoRaw: '', photoUrl: '', formerOccupation: 'สถาปนิก', hometown: 'ขอนแก่น', ordinationIntent: 'ระยะยาว', personNote: 'ดูแลส่วนสนับสนุนและสถานที่' },
+        { id: 'PS-003', prefix: 'พระ', firstName: 'ณัฐพล', chaya: 'สุทฺธิจิตฺโต', nickname: 'หลวงพี่ณัฐ', birthDate: '2000-01-19', originTemple: 'ธุดงคสถานล้านนา', phone: '082-345-6789', pansa: '3', photoRaw: '', photoUrl: '', formerOccupation: 'นักออกแบบกราฟิก', hometown: 'ลำปาง', ordinationIntent: 'ระยะยาว', personNote: '' }
       ],
       teamwork: [
         { id: 'ASG-0001', yearName: 'ธยต. ปีที่ 14', structorId: 'TW-001', personId: 'PS-001', firstName: 'ธนวัฒน์', chaya: 'ธมฺมโชโต', note: '', updatedAt: '' },
@@ -1175,6 +1322,10 @@
       assignPersonMode: 'existing',
       pendingModalPhoto: null,
       pendingInlinePhoto: null,
+      cameraStream: null,
+      cameraTargetMode: 'modal',
+      cameraFacingMode: 'environment',
+      cameraTempShot: null,
       isDemoMode: false,
       years: [],
       structor: [],
@@ -1412,7 +1563,11 @@
         originTemple: '',
         phone: '',
         pansa: '',
-        photoUrl: ''
+        photoUrl: '',
+        formerOccupation: '',
+        hometown: '',
+        ordinationIntent: '',
+        personNote: ''
       };
     }
 
@@ -1640,7 +1795,11 @@
           item.person.prefix,
           item.person.firstName,
           item.person.chaya,
-          item.person.nickname
+          item.person.nickname,
+          item.person.formerOccupation,
+          item.person.hometown,
+          item.person.ordinationIntent,
+          item.person.personNote
         ].join(' ').toLowerCase();
         return hay.indexOf(keyword) !== -1;
       });
@@ -1704,6 +1863,7 @@
     function openAssignModal(editTeamworkId, prefillStructorId) {
       STATE.pendingInlinePhoto = null;
       document.getElementById('assignForm').reset();
+      updateInlinePhotoPreview();
       document.getElementById('assignIdInput').value = editTeamworkId || '';
 
       const yearSel = document.getElementById('assignYearSelect');
@@ -1790,7 +1950,7 @@
       const sel = document.getElementById('assignPersonSelect');
       const filtered = STATE.persons.filter(function(p) {
         if (!q) return true;
-        const hay = [p.id, p.prefix, p.firstName, p.chaya, p.nickname, p.originTemple].join(' ').toLowerCase();
+        const hay = [p.id, p.prefix, p.firstName, p.chaya, p.nickname, p.originTemple, p.formerOccupation, p.hometown, p.ordinationIntent, p.personNote].join(' ').toLowerCase();
         return hay.indexOf(q) !== -1;
       });
 
@@ -1822,6 +1982,7 @@
           '<p class="text-xs font-mono text-[#7C533E]">' + escapeHtml(person.id) + '</p>' +
           '<p class="font-bold text-pastel-900 truncate">' + escapeHtml((person.prefix || 'พระ') + ' ' + person.firstName + ' ' + (person.chaya || '')) + '</p>' +
           '<p class="text-xs text-[#7C533E]">ชื่อเล่น: <strong class="text-pastel-900">' + escapeHtml(person.nickname || '-') + '</strong> • พรรษา: <strong class="text-pastel-900">' + escapeHtml(person.pansa || '-') + '</strong> • สังกัด: ' + escapeHtml(person.originTemple || '-') + '</p>' +
+          '<p class="text-xs text-[#7C533E]">บ้านเกิด: <strong class="text-pastel-900">' + escapeHtml(person.hometown || '-') + '</strong> • อาชีพเดิม: ' + escapeHtml(person.formerOccupation || '-') + (person.ordinationIntent ? ' • ความตั้งใจบวช: <strong class="text-pastel-800">' + escapeHtml(person.ordinationIntent) + '</strong>' : '') + '</p>' +
         '</div>'
       );
     }
@@ -1854,7 +2015,11 @@
           pansa: document.getElementById('inlinePansa').value || '',
           phone: document.getElementById('inlinePhone').value || '',
           birthDate: document.getElementById('inlineBirthDate').value || '',
-          originTemple: document.getElementById('inlineOriginTemple').value || ''
+          originTemple: document.getElementById('inlineOriginTemple').value || '',
+          formerOccupation: document.getElementById('inlineOccupation').value || '',
+          hometown: document.getElementById('inlineHometown').value || '',
+          ordinationIntent: document.getElementById('inlineOrdinationIntent').value || '',
+          personNote: document.getElementById('inlinePersonNote').value || ''
         };
         if (STATE.pendingInlinePhoto) {
           payload.newPerson.photoBase64 = STATE.pendingInlinePhoto.base64;
@@ -1912,7 +2077,12 @@
           detailInfoBox('เบอร์โทรศัพท์', p.phone || '-') +
           detailInfoBox('วันเกิด', p.birthDate || '-') +
           detailInfoBox('สังกัดเดิม', p.originTemple || '-') +
+          detailInfoBox('อาชีพเดิม', p.formerOccupation || '-') +
+          detailInfoBox('บ้านเกิด', p.hometown || '-') +
+          detailInfoBox('ความตั้งใจบวช', p.ordinationIntent || '-') +
         '</div>' +
+
+        (p.personNote ? '<div class="p-3.5 rounded-2xl bg-pastel-50 border border-pastel-200 text-sm"><span class="font-semibold text-pastel-900">หมายเหตุบุคคล:</span> ' + escapeHtml(p.personNote) + '</div>' : '') +
 
         (tw.note ? '<div class="p-3.5 rounded-2xl bg-amber-50/70 border border-pastel-200 text-sm"><span class="font-semibold text-pastel-900">หมายเหตุตำแหน่ง:</span> ' + escapeHtml(tw.note) + '</div>' : '') +
 
@@ -2145,7 +2315,11 @@
       const q = String(document.getElementById('personSearchInput').value || '').trim().toLowerCase();
       const filtered = STATE.persons.filter(function(p) {
         if (!q) return true;
-        const hay = [p.id, p.prefix, p.firstName, p.chaya, p.nickname, p.pansa, p.originTemple, p.phone].join(' ').toLowerCase();
+        const hay = [
+          p.id, p.prefix, p.firstName, p.chaya, p.nickname,
+          p.pansa, p.originTemple, p.phone,
+          p.formerOccupation, p.hometown, p.ordinationIntent, p.personNote
+        ].join(' ').toLowerCase();
         return hay.indexOf(q) !== -1;
       });
 
@@ -2154,13 +2328,13 @@
 
       const tbody = document.getElementById('managePersonsTbody');
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-sm text-[#7C533E]">ไม่พบข้อมูลบุคคลที่ค้นหา กดปุ่ม "+ เพิ่มบุคคล" ท้ายตารางเพื่อเพิ่มรายการใหม่</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" class="py-10 text-center text-sm text-[#7C533E]">ไม่พบข้อมูลบุคคลที่ค้นหา กดปุ่ม "+ เพิ่มบุคคล" ท้ายตารางเพื่อเพิ่มรายการใหม่</td></tr>';
         return;
       }
 
       tbody.innerHTML = filtered.map(function(p) {
         return (
-          '<tr>' +
+          '<tr onclick="openPersonModal(\'' + escapeJsStr(p.id) + '\')" class="cursor-pointer">' +
             '<td class="py-3 px-4">' +
               '<div class="flex items-center gap-2.5">' +
                 renderMonkAvatarHtml(p, 'w-11 h-11') +
@@ -2176,8 +2350,14 @@
               (p.pansa !== '' ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-pastel-200 text-pastel-800 text-xs font-semibold">' + escapeHtml(p.pansa) + '</span>' : '<span class="text-xs text-gray-400">-</span>') +
             '</td>' +
             '<td class="py-3 px-4 whitespace-nowrap">' + escapeHtml(p.nickname || '-') + '</td>' +
+            '<td class="py-3 px-4 whitespace-nowrap text-sm text-[#5A3826]">' + escapeHtml(p.formerOccupation || '-') + '</td>' +
+            '<td class="py-3 px-4 whitespace-nowrap text-sm text-[#5A3826]">' + escapeHtml(p.hometown || '-') + '</td>' +
+            '<td class="py-3 px-4 whitespace-nowrap">' +
+              (p.ordinationIntent ? '<span class="px-2.5 py-0.5 rounded-full bg-pastel-100 text-pastel-900 border border-pastel-200 text-xs font-medium">' + escapeHtml(p.ordinationIntent) + '</span>' : '<span class="text-xs text-gray-400">-</span>') +
+            '</td>' +
+            '<td class="py-3 px-4 max-w-[180px] truncate text-xs text-[#7C533E]" title="' + escapeAttr(p.personNote || '') + '">' + escapeHtml(p.personNote || '-') + '</td>' +
             '<td class="py-3 px-4 text-center whitespace-nowrap">' +
-              '<button type="button" onclick="openPersonModal(\'' + escapeJsStr(p.id) + '\')" class="btn-pastel-soft cursor-pointer px-3.5 py-1.5 text-xs">แก้ไข</button>' +
+              '<button type="button" onclick="event.stopPropagation(); openPersonModal(\'' + escapeJsStr(p.id) + '\')" class="btn-pastel-soft cursor-pointer px-3.5 py-1.5 text-xs">แก้ไข</button>' +
             '</td>' +
           '</tr>'
         );
@@ -2200,6 +2380,10 @@
       document.getElementById('personOriginInput').value = found ? (found.originTemple || '') : '';
       document.getElementById('personPhoneInput').value = found ? (found.phone || '') : '';
       document.getElementById('personPhotoUrlInput').value = found ? (found.photoRaw || found.photoUrl || '') : '';
+      document.getElementById('personOccupationInput').value = found ? (found.formerOccupation || '') : '';
+      document.getElementById('personHometownInput').value = found ? (found.hometown || '') : '';
+      document.getElementById('personOrdinationIntentInput').value = found ? (found.ordinationIntent || '') : '';
+      document.getElementById('personNoteInput').value = found ? (found.personNote || '') : '';
 
       document.getElementById('deletePersonBtn').classList.toggle('hidden', !found);
       updatePersonModalPhotoPreview(found);
@@ -2208,17 +2392,237 @@
 
     function updatePersonModalPhotoPreview(personObj) {
       const box = document.getElementById('personModalAvatarBox');
+      const statusBadge = document.getElementById('modalPhotoStatusBadge');
+      const clearBtn = document.getElementById('modalClearPhotoBtn');
+      const rawInput = document.getElementById('personPhotoUrlInput').value.trim();
+
       if (STATE.pendingModalPhoto && STATE.pendingModalPhoto.dataUrl) {
         box.innerHTML = '<img src="' + escapeAttr(STATE.pendingModalPhoto.dataUrl) + '" alt="ตัวอย่างรูปใหม่" class="w-full h-full object-cover" />';
+        if (statusBadge) statusBadge.classList.remove('hidden');
+        if (clearBtn) clearBtn.classList.remove('hidden');
         return;
       }
-      const rawInput = document.getElementById('personPhotoUrlInput').value.trim();
+
+      if (statusBadge) statusBadge.classList.add('hidden');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !rawInput);
+
       const tempPerson = personObj || {
         firstName: document.getElementById('personFirstNameInput').value || 'VF',
         photoRaw: rawInput,
         photoUrl: rawInput
       };
       box.innerHTML = renderMonkAvatarHtml(tempPerson, 'w-full h-full');
+    }
+
+    function updateInlinePhotoPreview() {
+      const box = document.getElementById('inlineModalAvatarBox');
+      const badge = document.getElementById('inlinePhotoStatusBadge');
+      const clearBtn = document.getElementById('inlineClearPhotoBtn');
+      if (!box) return;
+
+      if (STATE.pendingInlinePhoto && STATE.pendingInlinePhoto.dataUrl) {
+        box.innerHTML = '<img src="' + escapeAttr(STATE.pendingInlinePhoto.dataUrl) + '" alt="ตัวอย่างรูปใหม่" class="w-full h-full object-cover" />';
+        if (badge) badge.classList.remove('hidden');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+      } else {
+        box.innerHTML = '<span class="font-display font-bold text-pastel-700 text-sm">VF</span>';
+        if (badge) badge.classList.add('hidden');
+        if (clearBtn) clearBtn.classList.add('hidden');
+      }
+    }
+
+    function triggerPhotoFilePicker(targetMode) {
+      const inputId = targetMode === 'modal' ? 'personPhotoFile' : 'inlinePhotoInput';
+      const inputEl = document.getElementById(inputId);
+      if (inputEl) {
+        inputEl.value = '';
+        inputEl.click();
+      }
+    }
+
+    function clearSelectedPhoto(targetMode) {
+      if (targetMode === 'modal') {
+        STATE.pendingModalPhoto = null;
+        const fileEl = document.getElementById('personPhotoFile');
+        const camEl = document.getElementById('personNativeCameraInput');
+        if (fileEl) fileEl.value = '';
+        if (camEl) camEl.value = '';
+        document.getElementById('personPhotoUrlInput').value = '';
+        updatePersonModalPhotoPreview({
+          firstName: document.getElementById('personFirstNameInput').value || 'VF',
+          photoRaw: '',
+          photoUrl: ''
+        });
+      } else {
+        STATE.pendingInlinePhoto = null;
+        const fileEl = document.getElementById('inlinePhotoInput');
+        const camEl = document.getElementById('inlineNativeCameraInput');
+        if (fileEl) fileEl.value = '';
+        if (camEl) camEl.value = '';
+        updateInlinePhotoPreview();
+      }
+    }
+
+    // ==========================================================================
+    // CAMERA CAPTURE FUNCTIONS (รองรับทั้งกล้องเว็บแคมคอมพิวเตอร์และกล้องมือถือ)
+    // ==========================================================================
+    async function openCameraCapture(targetMode) {
+      STATE.cameraTargetMode = targetMode || 'modal';
+      STATE.cameraTempShot = null;
+
+      // หากเบราว์เซอร์ไม่รองรับ getUserMedia ให้สลับไปเปิดกล้องมือถือผ่าน input capture ทันที
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        fallbackToNativeCamera();
+        return;
+      }
+
+      openModal('cameraCaptureModal');
+      await startCameraStream();
+    }
+
+    async function startCameraStream() {
+      stopCameraStreamOnly();
+
+      const videoEl = document.getElementById('cameraVideoEl');
+      const capturedImg = document.getElementById('cameraCapturedImg');
+      const guideEl = document.getElementById('cameraGuideOverlay');
+      const liveCtrls = document.getElementById('cameraLiveControls');
+      const reviewCtrls = document.getElementById('cameraReviewControls');
+      const subText = document.getElementById('cameraStatusSub');
+
+      videoEl.classList.remove('hidden');
+      capturedImg.classList.add('hidden');
+      guideEl.classList.remove('hidden');
+      liveCtrls.classList.remove('hidden');
+      reviewCtrls.classList.add('hidden');
+      subText.textContent = 'กำลังเชื่อมต่อสัญญาณกล้อง...';
+
+      try {
+        let stream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { ideal: STATE.cameraFacingMode },
+              width: { ideal: 1280 },
+              height: { ideal: 1280 }
+            },
+            audio: false
+          });
+        } catch (firstErr) {
+          stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        }
+
+        STATE.cameraStream = stream;
+        videoEl.srcObject = stream;
+        // กลับด้านกระจกเฉพาะกรณีใช้กล้องหน้าเพื่อความเป็นธรรมชาติเวลาจัดหน้า
+        videoEl.style.transform = STATE.cameraFacingMode === 'user' ? 'scaleX(-1)' : 'none';
+        await videoEl.play();
+        subText.textContent = STATE.cameraFacingMode === 'user'
+          ? 'กล้องหน้า • จัดตำแหน่งให้อยู่กึ่งกลางแล้วกดถ่ายภาพ'
+          : 'กล้องหลัง • จัดตำแหน่งให้อยู่กึ่งกลางแล้วกดถ่ายภาพ';
+      } catch (err) {
+        closeCameraModal();
+        showToast('ไม่สามารถเปิดกล้องสดบนเบราว์เซอร์ได้ กำลังสลับไปใช้โหมดกล้องอุปกรณ์...', 'error');
+        fallbackToNativeCamera();
+      }
+    }
+
+    async function switchCameraFacingMode() {
+      STATE.cameraFacingMode = STATE.cameraFacingMode === 'environment' ? 'user' : 'environment';
+      await startCameraStream();
+    }
+
+    function capturePhotoFrame() {
+      const videoEl = document.getElementById('cameraVideoEl');
+      if (!videoEl || !videoEl.videoWidth || !videoEl.videoHeight) {
+        showToast('กล้องยังไม่อยู่ในสถานะพร้อมถ่ายภาพ กรุณารอสักครู่', 'error');
+        return;
+      }
+
+      const srcW = videoEl.videoWidth;
+      const srcH = videoEl.videoHeight;
+      // ตัดภาพแบบจัตุรัสกึ่งกลาง (Center Square Crop) เพื่อให้รูปโปรไฟล์พระได้สัดส่วนสวยงาม
+      const side = Math.min(srcW, srcH);
+      const sx = Math.round((srcW - side) / 2);
+      const sy = Math.round((srcH - side) / 2);
+
+      const maxDim = FRONTEND_APP_SET.PHOTO_MAX_DIMENSION;
+      const outSide = Math.min(side, maxDim);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = outSide;
+      canvas.height = outSide;
+      const ctx = canvas.getContext('2d');
+
+      if (STATE.cameraFacingMode === 'user') {
+        ctx.translate(outSide, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(videoEl, sx, sy, side, side, 0, 0, outSide, outSide);
+
+      const mimeType = 'image/jpeg';
+      const dataUrl = canvas.toDataURL(mimeType, FRONTEND_APP_SET.PHOTO_QUALITY);
+      const base64 = dataUrl.split(',')[1];
+      STATE.cameraTempShot = { dataUrl: dataUrl, base64: base64, mimeType: mimeType };
+
+      const capturedImg = document.getElementById('cameraCapturedImg');
+      capturedImg.src = dataUrl;
+      capturedImg.classList.remove('hidden');
+      videoEl.classList.add('hidden');
+      document.getElementById('cameraGuideOverlay').classList.add('hidden');
+      document.getElementById('cameraLiveControls').classList.add('hidden');
+      document.getElementById('cameraReviewControls').classList.remove('hidden');
+      document.getElementById('cameraStatusSub').textContent = 'ตรวจสอบความคมชัดก่อนกด "ใช้ภาพนี้"';
+
+      stopCameraStreamOnly();
+    }
+
+    async function retakeCameraPhoto() {
+      STATE.cameraTempShot = null;
+      await startCameraStream();
+    }
+
+    function confirmCapturedPhoto() {
+      if (!STATE.cameraTempShot) return;
+      if (STATE.cameraTargetMode === 'modal') {
+        STATE.pendingModalPhoto = STATE.cameraTempShot;
+        updatePersonModalPhotoPreview();
+      } else {
+        STATE.pendingInlinePhoto = STATE.cameraTempShot;
+        updateInlinePhotoPreview();
+      }
+      STATE.cameraTempShot = null;
+      closeCameraModal();
+      showToast('นำภาพถ่ายจากกล้องมาใช้งานเรียบร้อยแล้ว');
+    }
+
+    function fallbackToNativeCamera() {
+      const targetMode = STATE.cameraTargetMode || 'modal';
+      closeCameraModal();
+      const inputId = targetMode === 'modal' ? 'personNativeCameraInput' : 'inlineNativeCameraInput';
+      const inputEl = document.getElementById(inputId);
+      if (inputEl) {
+        inputEl.value = '';
+        inputEl.click();
+      }
+    }
+
+    function stopCameraStreamOnly() {
+      if (STATE.cameraStream) {
+        try {
+          STATE.cameraStream.getTracks().forEach(function(track) { track.stop(); });
+        } catch (e) {}
+        STATE.cameraStream = null;
+      }
+      const videoEl = document.getElementById('cameraVideoEl');
+      if (videoEl) {
+        videoEl.srcObject = null;
+      }
+    }
+
+    function closeCameraModal() {
+      stopCameraStreamOnly();
+      closeModal('cameraCaptureModal');
     }
 
     async function handlePhotoFileChange(event, targetMode) {
@@ -2231,6 +2635,7 @@
           updatePersonModalPhotoPreview();
         } else {
           STATE.pendingInlinePhoto = compressed;
+          updateInlinePhotoPreview();
         }
         showToast('เตรียมรูปภาพพร้อมอัปโหลดแล้ว');
       } catch (err) {
@@ -2285,12 +2690,18 @@
         birthDate: document.getElementById('personBirthDateInput').value.trim(),
         originTemple: document.getElementById('personOriginInput').value.trim(),
         phone: document.getElementById('personPhoneInput').value.trim(),
-        photoRaw: document.getElementById('personPhotoUrlInput').value.trim()
+        photoRaw: document.getElementById('personPhotoUrlInput').value.trim(),
+        formerOccupation: document.getElementById('personOccupationInput').value.trim(),
+        hometown: document.getElementById('personHometownInput').value.trim(),
+        ordinationIntent: document.getElementById('personOrdinationIntentInput').value.trim(),
+        personNote: document.getElementById('personNoteInput').value.trim()
       };
 
       if (STATE.pendingModalPhoto) {
         payload.photoBase64 = STATE.pendingModalPhoto.base64;
         payload.photoMimeType = STATE.pendingModalPhoto.mimeType;
+      } else if (!payload.photoRaw && payload.id) {
+        payload.clearPhoto = true;
       }
 
       try {
@@ -2468,7 +2879,7 @@
         if (mode === 'JOINED' && r.totalCount === 0) return false;
         if (!q) return true;
         const p = r.person;
-        const hay = [p.id, p.prefix, p.firstName, p.chaya, p.nickname, r.years.join(' ')].join(' ').toLowerCase();
+        const hay = [p.id, p.prefix, p.firstName, p.chaya, p.nickname, p.hometown, p.formerOccupation, p.ordinationIntent, r.years.join(' ')].join(' ').toLowerCase();
         return hay.indexOf(q) !== -1;
       });
 
@@ -2521,7 +2932,10 @@
       document.getElementById('drilldownTitle').textContent =
         'ประวัติการร่วมกิจกรรม: ' + (p.prefix || 'พระ') + ' ' + (p.firstName || '') + ' ' + (p.chaya || '');
       document.getElementById('drilldownSubtitle').textContent =
-        'เข้าร่วมทั้งหมด ' + entry.totalCount + ' ครั้ง (' + entry.distinctYearCount + ' ปี)';
+        'เข้าร่วมทั้งหมด ' + entry.totalCount + ' ครั้ง (' + entry.distinctYearCount + ' ปี)' +
+        (p.hometown ? ' • บ้านเกิด: ' + p.hometown : '') +
+        (p.formerOccupation ? ' • อาชีพเดิม: ' + p.formerOccupation : '') +
+        (p.ordinationIntent ? ' • ความตั้งใจบวช: ' + p.ordinationIntent : '');
 
       const body = document.getElementById('drilldownBody');
       if (entry.records.length === 0) {
